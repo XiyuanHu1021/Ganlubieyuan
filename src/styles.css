@@ -583,3 +583,8 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .lotus { color: var(--accent); }
 .layer-btn .lotus { color: var(--muted); }
 .layer-btn.on .lotus { color: #e0705a; }
+.lib-item { cursor: pointer; }
+.practice-sheet { text-align: center; }
+.practice-sheet .row { text-align: left; }
+.practice-sheet .lamp-quote { margin: 26px 0 12px; }
+.practice-sheet .lamp-note { margin-bottom: 22px; }
