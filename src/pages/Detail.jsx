@@ -8,6 +8,9 @@ export default function Detail({ param }) {
   const c = getCourse(param)
   const [pick, setPick] = useState(0)
   const [confirm, setConfirm] = useState(false)
+  const [self, setSelf] = useState(false)
+  const [mins, setMins] = useState(20)
+  const [checked, setChecked] = useState(false)
   if (!c) return <p className="pad">没有这个课程</p>
   const space = getSpace(c.space)
   return (
@@ -28,9 +31,16 @@ export default function Detail({ param }) {
         <h4>当下体验</h4>
         <p className="body">{c.now}</p>
         <div className="audio">▷ <span>{c.audio}</span> ♡</div>
+        <button className="self-entry" onClick={() => setSelf(true)}>
+          <span>
+            <b>自助禅修</b>
+            <small>{checked ? '今日已打卡' : '无需预约 · 按自己的节奏静坐'}</small>
+          </span>
+          <span className="muted">›</span>
+        </button>
         {c.sessions.length > 0 && (
           <>
-            <div className="row">
+            <div className="row section-row">
               <h4>选择今日场次</h4>
               <span className="muted">查看全部</span>
             </div>
@@ -58,6 +68,35 @@ export default function Detail({ param }) {
           {c.sessions.length ? '前往预约' : '现场打卡'}
         </button>
       </div>
+      {self && (
+        <div className="sheet-bg" onClick={() => setSelf(false)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="row">
+              <h3>自助禅修</h3>
+              <button className="muted" onClick={() => setSelf(false)}>关闭</button>
+            </div>
+            <p className="eyebrow sheet-sub">{space.name} · 开放时段内随时可来</p>
+            <ol className="steps">
+              <li>入场后在空位坐下，双手自然放于膝上</li>
+              <li>闭眼或垂目，将注意力放在呼吸上</li>
+              <li>念头升起时，不跟随，轻轻回到呼吸</li>
+              <li>结束后起身轻缓，将坐垫归位</li>
+            </ol>
+            <p className="muted">时长</p>
+            <div className="seg mins">
+              {[10, 20, 30, 45].map((m) => (
+                <button key={m} className={m === mins ? 'on' : ''} onClick={() => setMins(m)}>{m} 分钟</button>
+              ))}
+            </div>
+            <div className="audio">▷ <span>自助静坐引导 · {mins}:00</span> ♡</div>
+            {checked ? (
+              <button className="btn ghost-dark block" onClick={() => setChecked(false)}>已打卡 · 今日 {mins} 分钟（点此撤销）</button>
+            ) : (
+              <button className="btn block" onClick={() => setChecked(true)}>打卡</button>
+            )}
+          </div>
+        </div>
+      )}
       {confirm && (
         <div className="sheet-bg" onClick={() => setConfirm(false)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>

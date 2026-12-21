@@ -21,6 +21,7 @@ body { font-family: var(--font); color: var(--ink); background: #dcdad3; font-we
 .phone {
   width: 390px; height: 844px; position: relative; overflow: hidden;
   background: var(--paper); border-radius: 44px;
+  transform: translateZ(0); /* 让弹窗 fixed 定位在手机屏幕内 */
   box-shadow: 0 0 0 10px #1b1b1b, 0 30px 60px #0005;
 }
 .screen { position: absolute; inset: 0; overflow-y: auto; padding-bottom: 84px; scrollbar-width: none; }
@@ -180,8 +181,8 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .footer b { font-weight: 400; font-size: 14px; letter-spacing: 1px; }
 .footer small { color: var(--muted); font-size: 11px; }
 .footer .btn { padding: 14px 30px; }
-.sheet-bg { position: absolute; inset: 0; z-index: 30; background: #0005; display: flex; align-items: flex-end; }
-.sheet { background: var(--paper); width: 100%; padding: 28px 20px 36px; }
+.sheet-bg { position: fixed; inset: 0; z-index: 30; background: #0005; display: flex; align-items: flex-end; }
+.sheet { background: var(--paper); width: 100%; padding: 28px 20px 36px; max-height: 88%; overflow-y: auto; }
 .sheet h3 { margin-bottom: 12px; }
 
 /* 生活练习 / 我的 */
@@ -224,3 +225,19 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .hcard b { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .hcard .left { font-style: normal; font-size: 11px; letter-spacing: 1px; color: var(--ink); white-space: nowrap; }
 .hcard .left.none { color: var(--accent); }
+
+/* 自助禅修 */
+.self-entry {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  background: var(--soft); padding: 16px; border-radius: 2px; margin-bottom: 8px;
+}
+.self-entry span { display: flex; flex-direction: column; gap: 4px; }
+.self-entry b { font-weight: 400; font-size: 14px; letter-spacing: 2px; }
+.self-entry small { color: var(--muted); font-size: 11px; }
+.sheet-sub { margin: 6px 0 16px; }
+.steps { padding-left: 18px; margin-bottom: 18px; font-size: 13px; line-height: 2; font-weight: 300; color: #1a1a1acc; }
+.seg.mins { margin: 8px 0 4px; }
+.seg.mins button { flex: 1; text-align: center; padding: 8px 0; }
+.sheet .audio { margin: 16px 0 6px; }
+.section-row { margin: 28px 0 0; align-items: baseline; }
+.section-row h4 { margin: 0; }
