@@ -474,7 +474,7 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 
 /* 过渡页 → 首页 */
 .hero::before { content: ''; position: absolute; inset: 0; background: #0005; opacity: 0; transition: opacity .9s; z-index: 0; }
-.hero .ripple { position: absolute; width: 520px; height: 520px; left: 50%; top: 50%; margin: -300px 0 0 -260px; transition: opacity .6s; }
+.hero .ripple { position: absolute; width: 640px; height: 640px; left: 50%; top: 581px; margin: -320px 0 0 -320px; z-index: 1; }
 .enter-btn { position: absolute; left: 50%; top: 560px; transform: translateX(-50%); margin: 0; z-index: 2; transition: opacity .5s; }
 .hero-en { transition: opacity .6s; }
 .home.intro .hero { height: 844px; }
@@ -483,7 +483,7 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .home.intro .hero .seal { top: 700px; }
 .home.intro .hero-en { opacity: 0; }
 .home.intro .vertical { animation: surface 2s ease-out; }
-.home.entered .ripple, .home.entered .enter-btn { opacity: 0; pointer-events: none; }
+.home.entered .enter-btn { opacity: 0; pointer-events: none; }
 .home-body { transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .9s; }
 .home.intro .home-body { transform: translateY(120px); opacity: 0; }
 .home.intro { height: 844px; overflow: hidden; }

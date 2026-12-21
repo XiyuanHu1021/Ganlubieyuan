@@ -4,17 +4,20 @@ import { go } from '../router.js'
 import Ripple from '../components/Ripple.jsx'
 
 // 00 过渡页 + 01 首页：同一个画面。
-// 过渡页时照片满屏；点「进入」后照片收成顶部横幅，标题移到右上，首页内容从下方推上来。
+// 过渡页时照片满屏；点「进入」后水纹荡开，照片收成顶部横幅，标题移到右上，首页内容从下方推上来。
 export default function Home({ splash }) {
   const [entered, setEntered] = useState(!splash)
+  const [ripple, setRipple] = useState(false)
+  // 点「进入」：先从按钮处荡开一次水纹，再收成横幅
   const enter = () => {
-    setEntered(true)
-    setTimeout(() => location.replace('#/home'), 900) // 动画结束后切到首页地址，底部导航出现
+    setRipple(true)
+    setTimeout(() => setEntered(true), 700)
+    setTimeout(() => location.replace('#/home'), 1600) // 动画结束后切到首页地址，底部导航出现
   }
   return (
     <div className={'home' + (entered ? ' entered' : ' intro')}>
       <div className="hero" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/hero.jpg)` }}>
-        <Ripple loop light />
+        {ripple && <Ripple light />}
         <div className="vertical">
           <h1>空间即课堂</h1>
           <p>生活即教育</p>
