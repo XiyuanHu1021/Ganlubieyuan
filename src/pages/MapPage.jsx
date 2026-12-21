@@ -24,11 +24,11 @@ export default function MapPage({ param }) {
         {kinds.map((k) => (
           <button key={k.id} className={'chip' + (k.id === kind ? ' on' : '')} onClick={() => setKind(k.id)}>{k.label}</button>
         ))}
-      </div>
-      <div className={'map' + (layer ? ' layer' : '')}>
-        <button className={'layer-btn' + (layer ? ' on' : '')} onClick={() => setLayer(!layer)}>
+        <button className={'chip layer-btn' + (layer ? ' on' : '')} onClick={() => setLayer(!layer)}>
           <i />我的足迹
         </button>
+      </div>
+      <div className={'map' + (layer ? ' layer' : '')}>
         <svg viewBox="0 0 358 380" width="350" height="380">
           <rect x="0" y="0" width="358" height="380" fill="#ecebe6" />
           <path d="M0 230 C 90 210, 200 260, 358 230 L358 260 C 200 290, 90 240, 0 260Z" fill="#dfe2df" />
