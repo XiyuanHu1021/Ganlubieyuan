@@ -342,7 +342,7 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 /* 首页：大图小字 */
 .gallery { display: flex; flex-direction: column; gap: 36px; }
 .g-card { display: block; width: 100%; }
-.g-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 2px; }
+.g-card img { width: 100%; aspect-ratio: 9 / 4; object-fit: cover; display: block; border-radius: 2px; }
 .g-card span { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; }
 .g-card b { font-weight: 300; font-size: 13px; letter-spacing: 4px; }
 .g-card small { font-size: 10px; color: var(--muted); letter-spacing: 2px; }
