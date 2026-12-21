@@ -1,34 +1,55 @@
 import { useState } from 'react'
 
-// 04 生活练习
+// 04 生活练习：一周打卡（Duolingo 式）+ 今日禅语 + 一个练习按钮
+const week = [
+  { w: '一', d: 7, done: true },
+  { w: '二', d: 8, done: true },
+  { w: '三', d: 9, done: true },
+  { w: '四', d: 10, today: true },
+  { w: '五', d: 11 },
+  { w: '六', d: 12 },
+  { w: '日', d: 13 },
+]
+
 export default function Practice() {
-  const [n, setN] = useState(4)
+  const [todayDone, setTodayDone] = useState(false)
+  const doneCount = week.filter((x) => x.done).length + (todayDone ? 1 : 0)
+  const streak = 3 + (todayDone ? 1 : 0)
+
   return (
     <div className="pad">
       <h1 className="page-title">生活练习<small>Daily Practice</small></h1>
-      <div className="box">
-        <h3>结缘进度</h3>
-        <div className="stat">
-          <b>{n} / 7</b>
-          <small>14 日居家练习</small>
-        </div>
+
+      <div className="streak">
+        <b>{streak}</b>
+        <span>
+          天连续练习
+          <small>本周 {doneCount} / 7</small>
+        </span>
       </div>
-      <div className="box accent">
-        <p className="eyebrow">今日心灯 · 选佛场</p>
-        <p className="quote">「行亦禅，坐亦禅，语默动静体安然。」</p>
-        <p className="muted">生活延伸：离开选佛场后，试着在今天的三次呼吸里觉察当下的脚步与声音。</p>
+
+      <div className="week">
+        {week.map((x) => {
+          const done = x.done || (x.today && todayDone)
+          return (
+            <div key={x.d} className={'wd' + (done ? ' done' : '') + (x.today ? ' today' : '')}>
+              <small>{x.today ? '今' : x.w}</small>
+              <i>{done ? '✓' : ''}</i>
+            </div>
+          )
+        })}
       </div>
-      <div className="box">
-        <div className="row">
-          <span className="eyebrow">正念生活七日体验卡</span>
-          <span className="muted">14 天内 {n}/7 次</span>
-        </div>
-        <p className="body">听完上方静心音频将自动记入 1 次练习；无音频静坐练习可点击下方打卡。</p>
-        <div className="grid2 tight">
-          <button className="btn" onClick={() => setN(Math.min(7, n + 1))}>完成今日练习 (+1)</button>
-          <button className="btn ghost-dark">填写静修回顾 (0/1)</button>
-        </div>
+
+      <div className="lamp">
+        <p className="eyebrow">今日心灯</p>
+        <p className="lamp-quote">行亦禅，坐亦禅<br />语默动静体安然</p>
+        <p className="muted lamp-note">离开选佛场后，试着在今天的三次呼吸里，觉察当下的脚步与声音。</p>
       </div>
+
+      <button className={'btn block' + (todayDone ? ' ghost-dark' : '')} onClick={() => setTodayDone(!todayDone)}>
+        {todayDone ? '今日已完成 ✓' : '完成今日练习'}
+      </button>
+      <button className="text-link">填写静修回顾 ›</button>
     </div>
   )
 }
