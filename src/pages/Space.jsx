@@ -2,6 +2,7 @@ import { getSpace, coursesIn } from '../data.js'
 import { go } from '../router.js'
 import NavBack from '../components/NavBack.jsx'
 import ZenCard from '../components/ZenCard.jsx'
+import ZenPopup from '../components/ZenPopup.jsx'
 import { useFootprints } from '../store.js'
 import { useState } from 'react'
 
@@ -48,14 +49,7 @@ export default function Space({ param }) {
           <p className="muted">还没有在这里打过卡。来到现场，扫码自助禅修即可获得第一张禅语卡。</p>
         )}
       </div>
-      {open && (
-        <div className="sheet-bg center" onClick={() => setOpen(null)}>
-          <div onClick={(e) => e.stopPropagation()}>
-            <ZenCard quote={open.quote} date={open.date} space={s.name} big />
-            <button className="btn ghost block zen-close" onClick={() => setOpen(null)}>收下</button>
-          </div>
-        </div>
-      )}
+      {open && <ZenPopup card={open} space={s.name} onClose={() => setOpen(null)} />}
     </div>
   )
 }

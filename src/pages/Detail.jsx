@@ -3,6 +3,7 @@ import { getCourse, getSpace } from '../data.js'
 import { go } from '../router.js'
 import NavBack from '../components/NavBack.jsx'
 import ZenCard from '../components/ZenCard.jsx'
+import ZenPopup from '../components/ZenPopup.jsx'
 import { checkIn } from '../store.js'
 
 // 03 体验详情与确认：选场次 → 前往预约 → 弹窗确认 → 我的
@@ -13,6 +14,7 @@ export default function Detail({ param, extra }) {
   const [self, setSelf] = useState(extra === 'self')
   const [mins, setMins] = useState(20)
   const [checked, setChecked] = useState(null) // 打卡得到的禅语卡
+  const [zen, setZen] = useState(false)
   if (!c) return <p className="pad">没有这个课程</p>
   const space = getSpace(c.space)
   return (
@@ -91,7 +93,10 @@ export default function Detail({ param, extra }) {
               {checked && (
                 <div className="got">
                   <p className="eyebrow">打卡成功 · 获得一张禅语卡</p>
-                  <ZenCard quote={checked.quote} date={checked.date} space={space.name} />
+                  <button onClick={() => setZen(true)}>
+                    <ZenCard quote={checked.quote} date={checked.date} space={space.name} />
+                  </button>
+                  <small className="muted">点卡片可放大与分享</small>
                 </div>
               )}
               <ol className="steps">
@@ -111,6 +116,7 @@ export default function Detail({ param, extra }) {
           </div>
         </div>
       )}
+      {zen && <ZenPopup card={checked} space={space.name} onClose={() => setZen(false)} />}
       {confirm && (
         <div className="sheet-bg" onClick={() => setConfirm(false)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>
