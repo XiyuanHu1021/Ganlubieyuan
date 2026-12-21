@@ -68,7 +68,7 @@ export default function Practice() {
             <span className="pond">
               <i className="seal">心灯</i>
             </span>
-            <small>轻触水面 · 抽取今日心灯</small>
+            <small>抽取今日心灯</small>
           </button>
         ) : (
           <div className={'slip-open ' + phase}>

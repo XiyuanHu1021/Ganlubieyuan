@@ -4,8 +4,8 @@ import { go } from '../router.js'
 import { useFootprints } from '../store.js'
 
 // 空间导览：示意地图（之后可换成真实平面图），点地图上的点或下方列表 → 空间介绍
-export default function MapPage() {
-  const [mode, setMode] = useState('all')
+export default function MapPage({ param }) {
+  const [mode, setMode] = useState(param === 'mine' ? 'mine' : 'all')
   const fp = useFootprints()
   const visited = spaces.filter((s) => fp[s.id]?.length).length
   const total = Object.values(fp).reduce((n, a) => n + a.length, 0)

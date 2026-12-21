@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { getCourse, getSpace, tickets } from '../data.js'
 import TicketPopup from '../components/TicketPopup.jsx'
+import { go } from '../router.js'
 
 // 05 我的：预约凭证横向切换，点卡片弹出二维码
 export default function Mine() {
@@ -42,11 +43,30 @@ export default function Mine() {
       </div>
 
       <div className="box list">
-        {['义工报名与记录', '我的足迹', '我的禅语心灯', '结缘礼品领取（1 种可领）', '团队参访申请'].map((t) => (
-          <div key={t} className="list-row">
-            <span>{t}</span>
-            <span className="muted">›</span>
-          </div>
+        {[
+          { t: '我的足迹', on: () => go('map', 'mine') },
+          { t: '我的禅语心灯' },
+          { t: '结缘礼品领取', v: '1 种可领' },
+          { t: '义工报名与记录' },
+        ].map((x) => (
+          <button key={x.t} className="list-row" onClick={x.on}>
+            <span>{x.t}</span>
+            <span className="muted">{x.v && <em className="row-v">{x.v}</em>}›</span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="h2">设置<small>Settings</small></h2>
+      <div className="box list">
+        {[
+          { t: '消息通知中心' },
+          { t: '绑定通知邮箱', v: '未绑定 · 候补与变更提醒' },
+          { t: '绑定微信', v: '去绑定' },
+        ].map((x) => (
+          <button key={x.t} className="list-row">
+            <span>{x.t}</span>
+            <span className="muted">{x.v && <em className="row-v">{x.v}</em>}›</span>
+          </button>
         ))}
       </div>
       <Toggle title="语言切换" opts={['简体中文', 'English']} v={lang} set={setLang} />
