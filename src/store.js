@@ -34,3 +34,16 @@ export function useFavs() {
     () => favs,
   )
 }
+
+// 生活练习完成后得到的禅语卡
+let practiceCards = []
+export function addPracticeCard(card) {
+  practiceCards = [card, ...practiceCards]
+  subs.forEach((f) => f())
+}
+export function usePracticeCards() {
+  return useSyncExternalStore(
+    (f) => (subs.add(f), () => subs.delete(f)),
+    () => practiceCards,
+  )
+}

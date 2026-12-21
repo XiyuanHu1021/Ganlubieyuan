@@ -2,7 +2,7 @@ import { useState } from 'react'
 import ZenCard from './ZenCard.jsx'
 
 // 禅语卡大图 + 分享（模拟微信分享面板）
-export default function ZenPopup({ card, space, onClose }) {
+export default function ZenPopup({ card, space, note, onClose }) {
   const [share, setShare] = useState(false)
   const [toast, setToast] = useState('')
   const act = (msg) => {
@@ -13,6 +13,7 @@ export default function ZenPopup({ card, space, onClose }) {
   return (
     <div className="sheet-bg center zen-bg" onClick={onClose}>
       <div className="zen-pop" onClick={(e) => e.stopPropagation()}>
+        {note && <p className="zen-note">{note}</p>}
         <ZenCard quote={card.quote} date={card.date} space={space} big />
         <div className="zen-actions">
           <button className="btn ghost" onClick={onClose}>收下</button>

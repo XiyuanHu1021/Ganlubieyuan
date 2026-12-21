@@ -2,6 +2,8 @@ import { useState, useRef } from 'react'
 import { practices } from '../data.js'
 import { go } from '../router.js'
 import Ripple from '../components/Ripple.jsx'
+import ZenPopup from '../components/ZenPopup.jsx'
+import { addPracticeCard } from '../store.js'
 
 // 04 生活练习：一周打卡（Duolingo 式）+ 今日禅语 + 一个练习按钮
 const week = [
@@ -16,6 +18,7 @@ const week = [
 
 export default function Practice() {
   const [todayDone, setTodayDone] = useState(false)
+  const [card, setCard] = useState(null) // 完成练习生成的禅语卡
   const [playing, setPlaying] = useState(false)
   // 抽签：idle 未抽 → drawing 滚动中 → done 已翻开
   const [phase, setPhase] = useState('idle')
@@ -29,6 +32,14 @@ export default function Practice() {
     timer.current = setTimeout(() => setPhase('done'), 1800)
   }
   const p = practices[idx]
+  // 完成今日练习：生成一张禅语卡，存入「我的禅语心灯」
+  const complete = () => {
+    if (todayDone) return setTodayDone(false)
+    const c = { date: '今日', quote: p.quote.join('，') }
+    addPracticeCard(c)
+    setTodayDone(true)
+    setCard(c)
+  }
   const doneCount = week.filter((x) => x.done).length + (todayDone ? 1 : 0)
   const streak = 3 + (todayDone ? 1 : 0)
 
@@ -88,12 +99,13 @@ export default function Practice() {
           {playing ? '❚❚' : '▷'} <span>静心音频引导 · 02:18</span> ♡
         </button>
 
-        <button className={'btn block' + (todayDone ? ' ghost-dark' : '')} onClick={() => setTodayDone(!todayDone)}>
+        <button className={'btn block' + (todayDone ? ' ghost-dark' : '')} onClick={complete}>
           {todayDone ? '今日已完成 ✓' : '完成今日练习'}
         </button>
         <button className="text-link">填写静修回顾 ›</button>
         </div>
       )}
+      {card && <ZenPopup card={card} space="生活练习" note="今日练习完成 · 已存入我的禅语心灯" onClose={() => setCard(null)} />}
     </div>
   )
 }
