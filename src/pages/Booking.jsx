@@ -107,12 +107,10 @@ export default function Booking() {
             return (
               <div key={c.id} className="bk-card">
                 <button className="bk-top" onClick={() => go('detail', c.id)}>
-                  <img src={c.img} alt="" />
                   <span className="bk-info">
                     <b>{c.name}</b>
                     <small>{getSpace(c.space).name}</small>
                   </span>
-                  <span className="bk-sum">查看详情 ›</span>
                 </button>
                 <div className="times">
                   {ss.length ? (
