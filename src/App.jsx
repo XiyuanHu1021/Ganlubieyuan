@@ -41,7 +41,7 @@ export default function App() {
   return (
     <div className="stage">
       <div className="phone">
-        <StatusBar dark={route.name === 'splash'} />
+        <StatusBar dark={route.name === 'splash'} solid={tab && route.name !== 'home'} />
         <div className="screen" key={route.name + route.param}>
           <Page param={route.param} extra={route.extra} />
         </div>

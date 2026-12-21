@@ -2,52 +2,142 @@ import { useState } from 'react'
 import { courses, getSpace } from '../data.js'
 import { go } from '../router.js'
 
-const days = [
-  ['今日', 10], ['周五', 11], ['周六', 12], ['周日', 13], ['周一', 14], ['周二', 15],
-]
+// 02 参访预约（参考迪士尼小程序的结构）：
+// 顶部日期 + 筛选固定；每个活动一行，场次是横滑的时间标签；
+// 点时间标签直接弹出预约确认，点卡片进详情页。
+// 也可以切换到「按时间」视图，看全天所有场次。
 
-// 02 参访预约：日期 + 各活动场次，点场次 → 详情页
+const days = [
+  { w: '今日', d: 10 }, { w: '周五', d: 11 }, { w: '周六', d: 12 },
+  { w: '周日', d: 13, full: true }, { w: '周一', d: 14 }, { w: '周二', d: 15 }, { w: '周三', d: 16 },
+]
+const filters = ['全部', '可预约', '场次制', '自助']
+
+// 原型里的假数据：标了 full 的日期所有场次都满
+const sessionsOn = (c, day) =>
+  day.full ? c.sessions.map((s) => ({ ...s, full: true, left: '已满 · 可候补' })) : c.sessions
+const short = (s) => (s.full ? '候补' : s.left.replace(/余 (\d+) \/ \d+ 位/, '余$1'))
+
 export default function Booking() {
-  const [day, setDay] = useState(10)
+  const [day, setDay] = useState(days[0])
+  const [filter, setFilter] = useState('全部')
+  const [view, setView] = useState('list')
+  const [pick, setPick] = useState(null) // { c, s }
+
+  const list = courses.filter((c) => {
+    const ss = sessionsOn(c, day)
+    if (filter === '可预约') return !ss.length || ss.some((s) => !s.full)
+    if (filter === '场次制') return ss.length > 0
+    if (filter === '自助') return !ss.length
+    return true
+  })
+
+  const timeline = list
+    .flatMap((c) => sessionsOn(c, day).map((s) => ({ c, s })))
+    .sort((a, b) => a.s.time.localeCompare(b.s.time))
+
+  const book = (c, s) => (s ? setPick({ c, s }) : go('detail', `${c.id}/self`))
+
   return (
-    <div className="pad">
-      <h1 className="page-title">参访预约<small>Reservation</small></h1>
-      <div className="days">
-        {days.map(([w, d]) => (
-          <button key={d} className={'day' + (d === day ? ' on' : '')} onClick={() => setDay(d)}>
-            <small>{w}</small>
-            <b>{d}</b>
-          </button>
-        ))}
+    <div className="booking">
+      <div className="pad bk-head">
+        <h1 className="page-title">参访预约<small>Reservation</small></h1>
       </div>
-      {courses.map((c) => (
-        <div key={c.id} className="box">
-          <div className="row">
-            <h3>{c.name}</h3>
-            <span className="tag">{c.mode}</span>
-          </div>
-          <p className="muted">
-            {getSpace(c.space).name}
-            {c.sessions.length ? ` · 当日共 ${c.sessions.length} 场` : ' · 09:00–17:00'}
-          </p>
-          {c.sessions.length ? (
-            <div className="grid2 tight">
-              {c.sessions.map((s) => (
-                <button key={s.time} className={'slot' + (s.full ? ' full' : '')} onClick={() => go('detail', c.id)}>
-                  <b>{s.time}</b>
-                  <em>{s.full ? '候补' : '预约'}</em>
-                  <small>{s.left}</small>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="row">
-              <span className="muted">自助限流 · 不占个人额度</span>
-              <button className="btn small" onClick={() => go('detail', c.id)}>现场打卡</button>
-            </div>
-          )}
+
+      <div className="bk-sticky">
+        <div className="bk-month">
+          <span>2026 年 12 月</span>
+          <span className="bk-view">
+            <button className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>按活动</button>
+            <button className={view === 'time' ? 'on' : ''} onClick={() => setView('time')}>按时间</button>
+          </span>
         </div>
-      ))}
+        <div className="days">
+          {days.map((x) => (
+            <button key={x.d} className={'day' + (x.d === day.d ? ' on' : '')} onClick={() => setDay(x)}>
+              <small>{x.w}</small>
+              <b>{x.d}</b>
+              <i className={x.full ? 'dot none' : 'dot'} />
+            </button>
+          ))}
+        </div>
+        <div className="chips">
+          {filters.map((f) => (
+            <button key={f} className={'chip' + (f === filter ? ' on' : '')} onClick={() => setFilter(f)}>{f}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="bk-body">
+        {view === 'list' &&
+          list.map((c) => {
+            const ss = sessionsOn(c, day)
+            const open = ss.filter((s) => !s.full).length
+            return (
+              <div key={c.id} className="bk-card">
+                <button className="bk-top" onClick={() => go('detail', c.id)}>
+                  <img src={c.img} alt="" />
+                  <span className="bk-info">
+                    <b>{c.name}</b>
+                    <small>{getSpace(c.space).name}</small>
+                  </span>
+                  <span className={'bk-sum' + (ss.length && !open ? ' none' : '')}>
+                    {!ss.length ? '全天开放' : open ? `余 ${open} 场` : '已约满'}
+                  </span>
+                </button>
+                <div className="times">
+                  {ss.length ? (
+                    ss.map((s) => (
+                      <button key={s.time} className={'time' + (s.full ? ' full' : '')} onClick={() => book(c, s)}>
+                        <b>{s.time.split('–')[0]}</b>
+                        <small>{short(s)}</small>
+                      </button>
+                    ))
+                  ) : (
+                    <button className="time self" onClick={() => book(c)}>
+                      <b>自助入场</b>
+                      <small>现场扫码打卡</small>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )
+          })}
+
+        {view === 'time' &&
+          timeline.map(({ c, s }) => (
+            <button key={c.id + s.time} className={'tl-row' + (s.full ? ' full' : '')} onClick={() => book(c, s)}>
+              <span className="tl-time">{s.time.split('–')[0]}</span>
+              <span className="tl-info">
+                <b>{c.name}</b>
+                <small>{getSpace(c.space).name} · {s.time}</small>
+              </span>
+              <span className="tl-act">{s.full ? '候补' : short(s)}</span>
+            </button>
+          ))}
+
+        {list.length === 0 && <p className="muted empty">这一天没有符合条件的活动</p>}
+      </div>
+
+      {pick && (
+        <div className="sheet-bg" onClick={() => setPick(null)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            <p className="eyebrow">{pick.s.full ? '加入候补' : '确认预约'}</p>
+            <h3 className="sheet-title">{pick.c.name}</h3>
+            <dl className="kv">
+              <dt>地点</dt><dd>{getSpace(pick.c.space).name}</dd>
+              <dt>日期</dt><dd>12 月 {day.d} 日 {day.w}</dd>
+              <dt>场次</dt><dd>{pick.s.time}</dd>
+              <dt>余位</dt><dd>{pick.s.left}</dd>
+            </dl>
+            <p className="muted sheet-note">{pick.c.rule}</p>
+            <button className="btn block" onClick={() => go('mine')}>
+              {pick.s.full ? '加入候补' : '确认预约 · 本人'}
+            </button>
+            <button className="btn ghost-dark block" onClick={() => go('detail', pick.c.id)}>先看活动详情</button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

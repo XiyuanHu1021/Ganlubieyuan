@@ -37,6 +37,7 @@ body { font-family: var(--font); color: var(--ink); background: #dcdad3; font-we
   border: 1px solid var(--line); border-radius: 4px; background: #ffffffcc; font-size: 12px;
 }
 .capsule i { width: 1px; height: 14px; background: var(--line); }
+.statusbar.solid { background: var(--paper); }
 .statusbar.dark { color: #fff; }
 .statusbar.dark .capsule { background: #0003; border-color: #fff4; }
 
@@ -258,3 +259,54 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .big-body .steps { margin-top: 22px; }
 .big-foot { flex: none; padding: 12px 20px 30px; border-top: 1px solid var(--line); }
 .big-foot .btn.block { margin-top: 0; padding: 16px; font-size: 15px; }
+
+/* 参访预约（迪士尼式结构） */
+.bk-head { padding-bottom: 0; }
+.bk-head .page-title { margin-bottom: 18px; }
+.bk-sticky { position: sticky; top: 54px; z-index: 12; background: var(--paper); padding: 0 20px; border-bottom: 1px solid var(--line); }
+.bk-month { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+.bk-view { display: flex; gap: 14px; }
+.bk-view button { font-size: 12px; color: var(--muted); padding: 4px 0; border-bottom: 1px solid transparent; }
+.bk-view button.on { color: var(--ink); border-bottom-color: var(--ink); }
+.booking .days { margin: 6px -20px 0; }
+.booking .day { flex: 0 0 50px; padding-bottom: 10px; }
+.day .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
+.day .dot.none { background: var(--accent); }
+.chips { display: flex; gap: 8px; padding: 10px 0 12px; overflow-x: auto; }
+.chip { font-size: 12px; padding: 6px 14px; background: var(--soft); border-radius: 2px; color: var(--muted); white-space: nowrap; }
+.chip.on { background: var(--ink); color: #fff; }
+.bk-body { padding: 4px 20px 24px; }
+.bk-card { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.bk-top { display: flex; align-items: center; gap: 12px; width: 100%; }
+.bk-top img { width: 52px; height: 52px; object-fit: cover; border-radius: 2px; flex: none; }
+.bk-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk-info b { font-weight: 400; font-size: 15px; letter-spacing: 2px; }
+.bk-info small { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+.bk-sum { font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
+.bk-sum.none { color: var(--accent); }
+.times { display: flex; gap: 8px; margin: 12px -20px 0 0; padding-right: 20px; overflow-x: auto; scrollbar-width: none; }
+.times::-webkit-scrollbar { display: none; }
+.time {
+  flex: none; min-width: 72px; padding: 8px 12px; background: var(--soft); border-radius: 2px;
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+}
+.time b { font-weight: 400; font-size: 15px; letter-spacing: 1px; }
+.time small { font-size: 10px; color: var(--muted); }
+.time.full { background: transparent; outline: 1px dashed var(--line); outline-offset: -1px; }
+.time.full b { color: var(--muted); }
+.time.full small { color: var(--accent); }
+.time.self { min-width: 120px; }
+.tl-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tl-time { width: 52px; font-size: 17px; font-weight: 300; letter-spacing: 1px; flex: none; }
+.tl-info { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tl-info b { font-weight: 400; font-size: 14px; letter-spacing: 2px; }
+.tl-info small { color: var(--muted); font-size: 11px; }
+.tl-act { font-size: 11px; background: var(--soft); padding: 5px 10px; border-radius: 2px; white-space: nowrap; }
+.tl-row.full .tl-time, .tl-row.full b { color: var(--muted); }
+.tl-row.full .tl-act { background: transparent; color: var(--accent); outline: 1px dashed var(--line); }
+.empty { padding: 40px 0; text-align: center; }
+.sheet-title { font-size: 20px; font-weight: 300; letter-spacing: 4px; margin: 6px 0 16px; }
+.kv { display: grid; grid-template-columns: 48px 1fr; row-gap: 10px; font-size: 13px; margin-bottom: 14px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.sheet-note { line-height: 1.7; margin-bottom: 10px; }
