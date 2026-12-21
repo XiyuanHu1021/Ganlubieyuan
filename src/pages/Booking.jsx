@@ -120,7 +120,7 @@ export default function Booking() {
                         className={'time' + (s.full ? ' full' : '') + (mineOf(c, s) ? ' mine' : '')}
                         onClick={() => book(c, s)}
                       >
-                        <b>{s.time.split('–')[0]}</b>
+                        <b>{s.time}</b>
                         <small>{label(c, s)}</small>
                       </button>
                     ))
