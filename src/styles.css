@@ -513,3 +513,9 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .row-v { font-style: normal; color: var(--accent); font-size: 12px; margin-right: 8px; }
 .box.list + .h2 { margin-top: 32px; }
 .list-row > span:last-child { display: flex; align-items: center; }
+
+/* 我已预约的场次 */
+.time.mine { background: var(--accent); outline: none; }
+.time.mine b, .time.mine small { color: #fff; }
+.tl-row.mine .tl-act { background: var(--accent); color: #fff; outline: none; }
+.tl-row.mine .tl-time, .tl-row.mine b { color: var(--ink); }

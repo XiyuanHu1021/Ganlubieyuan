@@ -230,7 +230,7 @@ export const practices = [
 
 // 我的预约（原型示例）。date 为「今日」的已确认预约会显示悬浮提醒
 export const tickets = [
-  { id: 'A1', course: 'chanxiu', date: '今日', time: '09:30–10:30', status: 'ok' },
-  { id: 'A2', course: 'chacha', date: '今日', time: '14:00–15:00', status: 'wait', pos: 2 },
-  { id: 'A3', course: 'zaozhai', date: '12月11日 周五', time: '07:30–08:10', status: 'ok' },
+  { id: 'A1', course: 'chanxiu', day: 10, date: '今日', time: '09:30–10:30', status: 'ok' },
+  { id: 'A2', course: 'chacha', day: 10, date: '今日', time: '14:00–15:00', status: 'wait', pos: 2 },
+  { id: 'A3', course: 'zaozhai', day: 11, date: '12月11日 周五', time: '07:30–08:10', status: 'ok' },
 ]

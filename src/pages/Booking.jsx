@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { courses, spaces, getSpace } from '../data.js'
+import { courses, spaces, getSpace, tickets } from '../data.js'
+import TicketPopup from '../components/TicketPopup.jsx'
 import { go } from '../router.js'
 
 // 02 参访预约（参考迪士尼小程序的结构）：
@@ -25,6 +26,14 @@ export default function Booking() {
   const [pick, setPick] = useState(null) // { c, s }
   const [place, setPlace] = useState(null) // 选中的场地 id
   const [placeOpen, setPlaceOpen] = useState(false)
+  const [ticket, setTicket] = useState(null)
+  // 我已预约 / 候补的场次
+  const mineOf = (c, s) => tickets.find((t) => t.course === c.id && t.day === day.d && s.time === t.time)
+  const label = (c, s) => {
+    const t = mineOf(c, s)
+    if (t) return t.status === 'ok' ? '已预约' : `已候补 ${t.pos}`
+    return short(s)
+  }
 
   const list = courses.filter((c) => {
     const ss = sessionsOn(c, day)
@@ -39,7 +48,11 @@ export default function Booking() {
     .flatMap((c) => sessionsOn(c, day).map((s) => ({ c, s })))
     .sort((a, b) => a.s.time.localeCompare(b.s.time))
 
-  const book = (c, s) => (s ? setPick({ c, s }) : go('detail', `${c.id}/self`))
+  const book = (c, s) => {
+    if (!s) return go('detail', `${c.id}/self`)
+    const t = mineOf(c, s)
+    t ? setTicket(t) : setPick({ c, s })
+  }
 
   return (
     <div className="booking">
@@ -104,9 +117,13 @@ export default function Booking() {
                 <div className="times">
                   {ss.length ? (
                     ss.map((s) => (
-                      <button key={s.time} className={'time' + (s.full ? ' full' : '')} onClick={() => book(c, s)}>
+                      <button
+                        key={s.time}
+                        className={'time' + (s.full ? ' full' : '') + (mineOf(c, s) ? ' mine' : '')}
+                        onClick={() => book(c, s)}
+                      >
                         <b>{s.time.split('–')[0]}</b>
-                        <small>{short(s)}</small>
+                        <small>{label(c, s)}</small>
                       </button>
                     ))
                   ) : (
@@ -122,19 +139,20 @@ export default function Booking() {
 
         {view === 'time' &&
           timeline.map(({ c, s }) => (
-            <button key={c.id + s.time} className={'tl-row' + (s.full ? ' full' : '')} onClick={() => book(c, s)}>
+            <button key={c.id + s.time} className={'tl-row' + (s.full ? ' full' : '') + (mineOf(c, s) ? ' mine' : '')} onClick={() => book(c, s)}>
               <span className="tl-time">{s.time.split('–')[0]}</span>
               <span className="tl-info">
                 <b>{c.name}</b>
                 <small>{getSpace(c.space).name} · {s.time}</small>
               </span>
-              <span className="tl-act">{s.full ? '候补' : short(s)}</span>
+              <span className="tl-act">{label(c, s)}</span>
             </button>
           ))}
 
         {list.length === 0 && <p className="muted empty">这一天没有符合条件的活动</p>}
       </div>
 
+      {ticket && <TicketPopup t={ticket} onClose={() => setTicket(null)} />}
       {pick && (
         <div className="sheet-bg" onClick={() => setPick(null)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>
