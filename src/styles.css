@@ -310,3 +310,31 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; }
 .sheet-note { line-height: 1.7; margin-bottom: 10px; }
+
+/* 足迹 / 禅语卡 */
+.map-bar { margin: -12px 0 14px; }
+.pin { white-space: nowrap; }
+.pin em { font-style: normal; font-size: 10px; color: var(--accent); margin-left: 2px; }
+.pin.not { opacity: .5; }
+.pin.not i { background: transparent; outline: 1px solid var(--muted); }
+.pin.been { background: var(--ink); color: #fff; }
+.pin.been em { color: #f0c9bf; }
+.zen-row { display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; scrollbar-width: none; }
+.zen-row::-webkit-scrollbar { display: none; }
+.zen {
+  flex: none; width: 112px; height: 168px; background: #fff; border-radius: 2px;
+  padding: 14px 12px 10px; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.zen-quote { writing-mode: vertical-rl; font-size: 14px; letter-spacing: 4px; line-height: 1.7; font-weight: 300; align-self: flex-end; max-height: 110px; }
+.zen-foot { display: flex; justify-content: space-between; align-items: flex-end; }
+.zen-foot .seal { font-size: 9px; padding: 4px 3px; letter-spacing: 2px; }
+.zen-foot small { font-size: 10px; color: var(--muted); }
+.zen.big { width: 240px; height: 360px; padding: 32px 24px 20px; }
+.zen.big .zen-quote { font-size: 22px; letter-spacing: 8px; max-height: 260px; align-self: center; }
+.zen.big .zen-foot .seal { font-size: 12px; padding: 6px 4px; }
+.sheet-bg.center { align-items: center; justify-content: center; flex-direction: column; }
+.zen-close { margin-top: 20px; }
+.got { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0 4px; }
+.got .zen { width: 140px; height: 210px; }
+.got .zen-quote { font-size: 16px; max-height: 150px; }

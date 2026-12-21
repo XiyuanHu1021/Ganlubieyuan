@@ -184,3 +184,29 @@ export const courses = [
 export const getSpace = (id) => spaces.find((s) => s.id === id)
 export const getCourse = (id) => courses.find((c) => c.id === id)
 export const coursesIn = (spaceId) => courses.filter((c) => c.space === spaceId)
+
+// 禅语：每次打卡随机得到一张
+export const quotes = [
+  '行亦禅，坐亦禅，语默动静体安然',
+  '一花一世界，一叶一菩提',
+  '日日是好日',
+  '心静即是清凉',
+  '吃茶去',
+  '本来无一物，何处惹尘埃',
+  '应无所住，而生其心',
+  '春有百花秋有月，夏有凉风冬有雪',
+]
+
+// 原型里的示例足迹（之前的打卡记录）
+export const sampleFootprints = {
+  xuanfochang: [
+    { date: '12月8日', quote: '日日是好日' },
+    { date: '11月30日', quote: '心静即是清凉' },
+    { date: '11月22日', quote: '应无所住，而生其心' },
+  ],
+  langqiao: [{ date: '12月2日', quote: '吃茶去' }],
+  chaojingshi: [
+    { date: '12月5日', quote: '一花一世界，一叶一菩提' },
+    { date: '11月28日', quote: '本来无一物，何处惹尘埃' },
+  ],
+}

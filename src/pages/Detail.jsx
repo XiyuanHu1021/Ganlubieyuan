@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { getCourse, getSpace } from '../data.js'
 import { go } from '../router.js'
 import NavBack from '../components/NavBack.jsx'
+import ZenCard from '../components/ZenCard.jsx'
+import { checkIn } from '../store.js'
 
 // 03 体验详情与确认：选场次 → 前往预约 → 弹窗确认 → 我的
 export default function Detail({ param, extra }) {
@@ -10,7 +12,7 @@ export default function Detail({ param, extra }) {
   const [confirm, setConfirm] = useState(false)
   const [self, setSelf] = useState(extra === 'self')
   const [mins, setMins] = useState(20)
-  const [checked, setChecked] = useState(false)
+  const [checked, setChecked] = useState(null) // 打卡得到的禅语卡
   if (!c) return <p className="pad">没有这个课程</p>
   const space = getSpace(c.space)
   return (
@@ -86,6 +88,12 @@ export default function Detail({ param, extra }) {
                   <button key={m} className={m === mins ? 'on' : ''} onClick={() => setMins(m)}>{m} 分钟</button>
                 ))}
               </div>
+              {checked && (
+                <div className="got">
+                  <p className="eyebrow">打卡成功 · 获得一张禅语卡</p>
+                  <ZenCard quote={checked.quote} date={checked.date} space={space.name} />
+                </div>
+              )}
               <ol className="steps">
                 <li>入场后在空位坐下，双手自然放于膝上</li>
                 <li>闭眼或垂目，将注意力放在呼吸上</li>
@@ -95,9 +103,9 @@ export default function Detail({ param, extra }) {
             </div>
             <div className="big-foot">
               {checked ? (
-                <button className="btn ghost-dark block" onClick={() => setChecked(false)}>已打卡 · 今日 {mins} 分钟（点此撤销）</button>
+                <button className="btn ghost-dark block" onClick={() => go('space', space.id)}>已打卡 · 查看我在{space.name}的足迹</button>
               ) : (
-                <button className="btn block" onClick={() => setChecked(true)}>打卡</button>
+                <button className="btn block" onClick={() => setChecked(checkIn(space.id))}>打卡</button>
               )}
             </div>
           </div>
