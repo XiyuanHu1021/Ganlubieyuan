@@ -1,0 +1,51 @@
+import { useEffect, useState } from 'react'
+import Splash from './pages/Splash.jsx'
+import Home from './pages/Home.jsx'
+import Booking from './pages/Booking.jsx'
+import MapPage from './pages/MapPage.jsx'
+import Space from './pages/Space.jsx'
+import Detail from './pages/Detail.jsx'
+import Practice from './pages/Practice.jsx'
+import Mine from './pages/Mine.jsx'
+import TabBar from './components/TabBar.jsx'
+import StatusBar from './components/StatusBar.jsx'
+
+// 路由：地址栏 #/页面/参数，例如 #/detail/chanxiu
+// 新增页面：在 pages 里写组件，然后加到这里。
+const routes = {
+  splash: { comp: Splash, tab: false },
+  home: { comp: Home, tab: true },
+  booking: { comp: Booking, tab: true },
+  map: { comp: MapPage, tab: true },
+  space: { comp: Space, tab: false },
+  detail: { comp: Detail, tab: false },
+  practice: { comp: Practice, tab: true },
+  mine: { comp: Mine, tab: true },
+}
+
+const parse = () => {
+  const [name, param] = location.hash.replace(/^#\/?/, '').split('/')
+  return routes[name] ? { name, param } : { name: 'splash' }
+}
+
+export default function App() {
+  const [route, setRoute] = useState(parse)
+  useEffect(() => {
+    const on = () => setRoute(parse())
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+
+  const { comp: Page, tab } = routes[route.name]
+  return (
+    <div className="stage">
+      <div className="phone">
+        <StatusBar dark={route.name === 'splash'} />
+        <div className="screen" key={route.name + route.param}>
+          <Page param={route.param} />
+        </div>
+        {tab && <TabBar current={route.name} />}
+      </div>
+    </div>
+  )
+}
