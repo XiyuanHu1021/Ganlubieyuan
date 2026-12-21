@@ -27,7 +27,7 @@ export default function TodayFloat() {
     start.current = null
     if (!s) return
     if (!s.moved) return setOpen(true)
-    const y = Math.min(Math.max(drag.y - 28, 70), s.box.height - 150)
+    const y = Math.min(Math.max(drag.y - 28, 70), s.box.height - 72 - 100) // 不挡住底部导航
     setPos({ side: drag.x < s.box.width / 2 ? 'left' : 'right', y })
     setDrag(null)
   }
@@ -48,7 +48,6 @@ export default function TodayFloat() {
         <small>今日</small>
         <b>{t.time.split('–')[0]}</b>
         <span>{c.name.slice(-2)}</span>
-        <i>凭证</i>
       </div>
       {open && <TicketPopup t={t} onClose={() => setOpen(false)} />}
     </>

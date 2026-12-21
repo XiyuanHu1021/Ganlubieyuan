@@ -462,7 +462,7 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 /* 今日预约悬浮提醒 */
 .float {
   position: absolute; z-index: 25; width: 68px; padding: 10px 0 8px; touch-action: none; user-select: none;
-  background: var(--ink); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--accent); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px;
   cursor: grab; transition: top .3s ease, left .3s ease, right .3s ease; box-shadow: 0 6px 16px #0003;
 }
 .float.right { border-radius: 4px 0 0 4px; }
@@ -471,4 +471,3 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .float small { font-size: 9px; letter-spacing: 2px; opacity: .7; }
 .float b { font-size: 16px; font-weight: 300; letter-spacing: 1px; }
 .float span { font-size: 11px; letter-spacing: 2px; }
-.float i { font-style: normal; font-size: 9px; margin-top: 4px; padding: 2px 6px; background: var(--accent); border-radius: 2px; letter-spacing: 1px; }
