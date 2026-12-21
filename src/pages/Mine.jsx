@@ -24,7 +24,7 @@ export default function Mine() {
         <span className={'avatar' + (user ? ' has' : '')}>{user ? user.name.slice(0, 1) : ''}</span>
         <span className="profile-info">
           <b>{user ? user.name : '点击获取微信头像'}</b>
-          <small>{user ? '微信已授权 · 已到访 3 个空间' : '用于预约凭证与足迹记录'}</small>
+          <small>{user ? '微信已授权' : '用于预约凭证与足迹记录'}</small>
         </span>
         <span className="muted">{user ? '编辑 ›' : '›'}</span>
       </button>
