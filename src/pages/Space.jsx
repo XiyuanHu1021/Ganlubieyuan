@@ -21,20 +21,6 @@ export default function Space({ param }) {
         <p className="eyebrow">空间介绍</p>
         <h1 className="page-title">{s.name}</h1>
         <p className="body">{s.intro}</p>
-        <h2 className="h2">
-          我的足迹<small>{fp.length ? `已打卡 ${fp.length} 次 · 每次一张禅语卡` : 'Footprints'}</small>
-        </h2>
-        {fp.length ? (
-          <div className="zen-row">
-            {fp.map((f, i) => (
-              <button key={i} onClick={() => setOpen(f)}>
-                <ZenCard quote={f.quote} date={f.date} space={s.name} />
-              </button>
-            ))}
-          </div>
-        ) : (
-          <p className="muted">还没有在这里打过卡。来到现场，扫码自助禅修即可获得第一张禅语卡。</p>
-        )}
         <h2 className="h2">在这里的课程<small>Courses</small></h2>
         {list.length === 0 && <p className="muted">暂无课程</p>}
         {list.map((c) => (
@@ -47,6 +33,20 @@ export default function Space({ param }) {
             <span className="muted">›</span>
           </button>
         ))}
+        <h2 className="h2">
+          我的足迹<small>Footprints</small>
+        </h2>
+        {fp.length ? (
+          <div className="zen-row">
+            {fp.map((f, i) => (
+              <button key={i} onClick={() => setOpen(f)}>
+                <ZenCard quote={f.quote} date={f.date} space={s.name} />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="muted">还没有在这里打过卡。来到现场，扫码自助禅修即可获得第一张禅语卡。</p>
+        )}
       </div>
       {open && (
         <div className="sheet-bg center" onClick={() => setOpen(null)}>
