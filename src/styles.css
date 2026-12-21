@@ -200,7 +200,7 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
   writing-mode: vertical-rl; background: var(--accent); color: #f6f5f1;
   font-size: 11px; letter-spacing: 3px; padding: 6px 4px; border-radius: 2px; line-height: 1;
 }
-.splash .seal { margin-top: 36px; }
+.splash .seal { position: absolute; top: 72px; right: 24px; }
 .hero .seal { position: absolute; left: 20px; bottom: 48px; z-index: 1; }
 .page-title::before {
   content: ''; display: block; width: 1px; height: 28px; background: var(--ink); margin-bottom: 14px;
