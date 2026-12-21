@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 // 05 我的预约与凭证
 export default function Mine() {
-  const [theme, setTheme] = useState('浅色')
   const [lang, setLang] = useState('简体中文')
   return (
     <div className="pad">
@@ -10,7 +9,7 @@ export default function Mine() {
         <span className="eyebrow">预约凭证与记录</span>
         <span className="muted">微信已绑定</span>
       </div>
-      <h1 className="page-title">我的预约与凭证</h1>
+      <h1 className="page-title">我的<small>My Visits</small></h1>
       <div className="box accent">
         <div className="row">
           <h3>待核销凭证 · 正念禅修</h3>
@@ -34,7 +33,6 @@ export default function Mine() {
           </div>
         ))}
       </div>
-      <Toggle title="外观模式" opts={['跟随系统', '浅色', '深色']} v={theme} set={setTheme} />
       <Toggle title="语言切换" opts={['简体中文', 'English']} v={lang} set={setLang} />
     </div>
   )

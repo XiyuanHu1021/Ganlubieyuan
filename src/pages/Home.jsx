@@ -6,17 +6,21 @@ export default function Home() {
   return (
     <div>
       <div className="hero" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/hero.jpg)` }}>
-        <h1>空间即课堂</h1>
-        <p>生活即教育</p>
+        <div className="vertical">
+          <h1>空间即课堂</h1>
+          <p>生活即教育</p>
+        </div>
+        <span className="seal">甘露</span>
+        <span className="hero-en">GANLU BIEYUAN · 甘露别院</span>
       </div>
       <div className="pad">
         <div className="section-head">
-          <h2>活动 · 地点</h2>
-          <button className="link" onClick={() => go('map')}>全部 {courses.length} 项 ›</button>
+          <h2 className="h2">活动与空间<small>Experiences</small></h2>
+          <button className="link" onClick={() => go('map')}>全部</button>
         </div>
         <div className="grid2">
-          {courses.map((c) => (
-            <button key={c.id} className="card-img" onClick={() => go('detail', c.id)}>
+          {courses.map((c, i) => (
+            <button key={c.id} className={'card-img' + (i === 0 ? ' wide' : '')} onClick={() => go('detail', c.id)}>
               <img src={c.img} alt="" />
               <b>{c.name}</b>
               <small>{getSpace(c.space).name} · {c.mode}</small>

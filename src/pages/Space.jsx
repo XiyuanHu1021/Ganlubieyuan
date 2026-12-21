@@ -16,7 +16,7 @@ export default function Space({ param }) {
         <p className="eyebrow">空间介绍</p>
         <h1 className="page-title">{s.name}</h1>
         <p className="body">{s.intro}</p>
-        <h2 className="h2">在这里的课程</h2>
+        <h2 className="h2">在这里的课程<small>Courses</small></h2>
         {list.length === 0 && <p className="muted">暂无课程</p>}
         {list.map((c) => (
           <button key={c.id} className="course-row" onClick={() => go('detail', c.id)}>

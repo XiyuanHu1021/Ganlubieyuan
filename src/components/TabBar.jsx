@@ -17,8 +17,8 @@ export default function TabBar({ current }) {
           className={'tab' + (t.id === current ? ' on' : '')}
           onClick={() => go(t.id)}
         >
-          <span className="tab-icon">{t.icon}</span>
           {t.label}
+          <span className="tab-dot" />
         </button>
       ))}
     </nav>

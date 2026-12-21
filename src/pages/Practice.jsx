@@ -5,7 +5,7 @@ export default function Practice() {
   const [n, setN] = useState(4)
   return (
     <div className="pad">
-      <h1 className="page-title">生活练习</h1>
+      <h1 className="page-title">生活练习<small>Daily Practice</small></h1>
       <div className="box">
         <h3>结缘进度</h3>
         <div className="stat">

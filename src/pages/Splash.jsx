@@ -10,9 +10,11 @@ export default function Splash() {
   return (
     <div className="splash" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/hero.jpg)` }}>
       <div className="splash-inner">
-        <p className="eyebrow">甘露别院</p>
-        <h1>空间即课堂</h1>
-        <p>生活即教育</p>
+        <div className="vertical">
+          <h1>空间即课堂</h1>
+          <p>生活即教育</p>
+        </div>
+        <span className="seal">甘露别院</span>
         <button className="btn ghost" onClick={() => go('home')}>进入</button>
       </div>
     </div>

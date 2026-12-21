@@ -11,7 +11,7 @@ export default function Booking() {
   const [day, setDay] = useState(10)
   return (
     <div className="pad">
-      <h1 className="page-title">活动日历与预约</h1>
+      <h1 className="page-title">参访预约<small>Reservation</small></h1>
       <div className="days">
         {days.map(([w, d]) => (
           <button key={d} className={'day' + (d === day ? ' on' : '')} onClick={() => setDay(d)}>
