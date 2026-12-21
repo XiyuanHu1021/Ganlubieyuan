@@ -241,3 +241,19 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .sheet .audio { margin: 16px 0 6px; }
 .section-row { margin: 28px 0 0; align-items: baseline; }
 .section-row h4 { margin: 0; }
+
+/* 自助禅修大弹窗（现场扫码落地） */
+.sheet.big { height: calc(100% - 58px); max-height: none; padding: 0; display: flex; flex-direction: column; border-radius: 4px 4px 0 0; overflow: hidden; }
+.big-cover { height: 180px; flex: none; background: center/cover; position: relative; }
+.big-close {
+  position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 4px;
+  background: #f6f5f1e6; font-size: 20px; display: grid; place-items: center; line-height: 1;
+}
+.big-body { flex: 1; overflow-y: auto; padding: 24px 20px 12px; }
+.big-title { font-size: 24px; font-weight: 300; letter-spacing: 6px; margin: 10px 0 24px; }
+.timer { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 16px; }
+.timer b { font-size: 56px; font-weight: 200; letter-spacing: 2px; line-height: 1; }
+.timer small { color: var(--muted); font-size: 12px; letter-spacing: 1px; }
+.big-body .steps { margin-top: 22px; }
+.big-foot { flex: none; padding: 12px 20px 30px; border-top: 1px solid var(--line); }
+.big-foot .btn.block { margin-top: 0; padding: 16px; font-size: 15px; }

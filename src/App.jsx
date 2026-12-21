@@ -11,6 +11,7 @@ import TabBar from './components/TabBar.jsx'
 import StatusBar from './components/StatusBar.jsx'
 
 // 路由：地址栏 #/页面/参数，例如 #/detail/chanxiu
+// 现场二维码可直接指向 #/detail/chanxiu/self，打开后直接弹出自助禅修
 // 新增页面：在 pages 里写组件，然后加到这里。
 const routes = {
   splash: { comp: Splash, tab: false },
@@ -24,8 +25,8 @@ const routes = {
 }
 
 const parse = () => {
-  const [name, param] = location.hash.replace(/^#\/?/, '').split('/')
-  return routes[name] ? { name, param } : { name: 'splash' }
+  const [name, param, extra] = location.hash.replace(/^#\/?/, '').split('/')
+  return routes[name] ? { name, param, extra } : { name: 'splash' }
 }
 
 export default function App() {
@@ -42,7 +43,7 @@ export default function App() {
       <div className="phone">
         <StatusBar dark={route.name === 'splash'} />
         <div className="screen" key={route.name + route.param}>
-          <Page param={route.param} />
+          <Page param={route.param} extra={route.extra} />
         </div>
         {tab && <TabBar current={route.name} />}
       </div>

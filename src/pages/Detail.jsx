@@ -4,11 +4,11 @@ import { go } from '../router.js'
 import NavBack from '../components/NavBack.jsx'
 
 // 03 体验详情与确认：选场次 → 前往预约 → 弹窗确认 → 我的
-export default function Detail({ param }) {
+export default function Detail({ param, extra }) {
   const c = getCourse(param)
   const [pick, setPick] = useState(0)
   const [confirm, setConfirm] = useState(false)
-  const [self, setSelf] = useState(false)
+  const [self, setSelf] = useState(extra === 'self')
   const [mins, setMins] = useState(20)
   const [checked, setChecked] = useState(false)
   if (!c) return <p className="pad">没有这个课程</p>
@@ -70,30 +70,36 @@ export default function Detail({ param }) {
       </div>
       {self && (
         <div className="sheet-bg" onClick={() => setSelf(false)}>
-          <div className="sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="row">
-              <h3>自助禅修</h3>
-              <button className="muted" onClick={() => setSelf(false)}>关闭</button>
+          <div className="sheet big" onClick={(e) => e.stopPropagation()}>
+            <div className="big-cover" style={{ backgroundImage: `url(${c.hero})` }}>
+              <button className="big-close" onClick={() => setSelf(false)}>×</button>
             </div>
-            <p className="eyebrow sheet-sub">{space.name} · 开放时段内随时可来</p>
-            <ol className="steps">
-              <li>入场后在空位坐下，双手自然放于膝上</li>
-              <li>闭眼或垂目，将注意力放在呼吸上</li>
-              <li>念头升起时，不跟随，轻轻回到呼吸</li>
-              <li>结束后起身轻缓，将坐垫归位</li>
-            </ol>
-            <p className="muted">时长</p>
-            <div className="seg mins">
-              {[10, 20, 30, 45].map((m) => (
-                <button key={m} className={m === mins ? 'on' : ''} onClick={() => setMins(m)}>{m} 分钟</button>
-              ))}
+            <div className="big-body">
+              <p className="eyebrow">{space.name} · 现场扫码即可开始</p>
+              <h2 className="big-title">自助禅修</h2>
+              <div className="timer">
+                <b>{mins}:00</b>
+                <small>自助静坐引导 ▷</small>
+              </div>
+              <div className="seg mins">
+                {[10, 20, 30, 45].map((m) => (
+                  <button key={m} className={m === mins ? 'on' : ''} onClick={() => setMins(m)}>{m} 分钟</button>
+                ))}
+              </div>
+              <ol className="steps">
+                <li>入场后在空位坐下，双手自然放于膝上</li>
+                <li>闭眼或垂目，将注意力放在呼吸上</li>
+                <li>念头升起时，不跟随，轻轻回到呼吸</li>
+                <li>结束后起身轻缓，将坐垫归位</li>
+              </ol>
             </div>
-            <div className="audio">▷ <span>自助静坐引导 · {mins}:00</span> ♡</div>
-            {checked ? (
-              <button className="btn ghost-dark block" onClick={() => setChecked(false)}>已打卡 · 今日 {mins} 分钟（点此撤销）</button>
-            ) : (
-              <button className="btn block" onClick={() => setChecked(true)}>打卡</button>
-            )}
+            <div className="big-foot">
+              {checked ? (
+                <button className="btn ghost-dark block" onClick={() => setChecked(false)}>已打卡 · 今日 {mins} 分钟（点此撤销）</button>
+              ) : (
+                <button className="btn block" onClick={() => setChecked(true)}>打卡</button>
+              )}
+            </div>
           </div>
         </div>
       )}
