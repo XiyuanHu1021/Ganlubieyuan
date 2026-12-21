@@ -8,6 +8,7 @@ import Practice from './pages/Practice.jsx'
 import Mine from './pages/Mine.jsx'
 import Library from './pages/Library.jsx'
 import Cards from './pages/Cards.jsx'
+import Footprints from './pages/Footprints.jsx'
 import TabBar from './components/TabBar.jsx'
 import StatusBar from './components/StatusBar.jsx'
 import TodayFloat from './components/TodayFloat.jsx'
@@ -26,6 +27,7 @@ const routes = {
   mine: { comp: Mine, tab: true },
   library: { comp: Library, tab: false },
   cards: { comp: Cards, tab: false },
+  footprints: { comp: Footprints, tab: false },
 }
 
 const parse = () => {

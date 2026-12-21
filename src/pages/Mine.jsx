@@ -48,7 +48,7 @@ export default function Mine() {
 
       <div className="box list">
         {[
-          { t: '我的足迹', on: () => go('map', 'mine') },
+          { t: '我的足迹', on: () => go('footprints') },
           { t: '我的禅语心灯', on: () => go('cards') },
           { t: '结缘礼品领取', v: '1 种可领' },
           { t: '义工报名与记录' },

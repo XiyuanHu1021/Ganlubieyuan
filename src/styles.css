@@ -630,3 +630,17 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 }
 .cards-item.locked span { writing-mode: vertical-rl; font-size: 11px; letter-spacing: 4px; color: var(--muted); }
 .zen-note { color: #fff; font-size: 12px; letter-spacing: 2px; margin-bottom: 16px; opacity: .85; }
+
+/* 我的足迹记录 */
+.fp-page .navback { position: static; margin: -12px 0 16px; }
+.fp-page .navback button { background: var(--soft); }
+.fp-row { display: flex; align-items: stretch; gap: 14px; width: 100%; }
+.fp-date { width: 58px; flex: none; white-space: nowrap; font-size: 12px; color: var(--muted); padding-top: 18px; text-align: right; letter-spacing: 0; }
+.fp-line { position: relative; width: 14px; flex: none; display: flex; justify-content: center; }
+.fp-line::before { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.fp-line .lotus { position: relative; margin-top: 18px; background: var(--paper); }
+.fp-row:first-child .fp-line::before { top: 24px; }
+.fp-row:last-child .fp-line::before { bottom: calc(100% - 24px); }
+.fp-body { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+.fp-body b { font-weight: 400; font-size: 15px; letter-spacing: 2px; }
+.fp-body small { font-size: 12px; color: var(--muted); }
