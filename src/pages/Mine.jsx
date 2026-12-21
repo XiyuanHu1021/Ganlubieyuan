@@ -8,6 +8,9 @@ export default function Mine() {
   const [lang, setLang] = useState('简体中文')
   const [cur, setCur] = useState(0)
   const [open, setOpen] = useState(null)
+  // 微信头像昵称：原型里模拟授权。正式小程序用 <button open-type="chooseAvatar"> 和 type="nickname" 输入框获取
+  const [user, setUser] = useState(null)
+  const [auth, setAuth] = useState(false)
   const rail = useRef()
   const onScroll = () => {
     const el = rail.current
@@ -16,6 +19,15 @@ export default function Mine() {
   return (
     <div className="pad">
       <h1 className="page-title">我的<small>My Visits</small></h1>
+
+      <button className="profile" onClick={() => !user && setAuth(true)}>
+        <span className={'avatar' + (user ? ' has' : '')}>{user ? user.name.slice(0, 1) : ''}</span>
+        <span className="profile-info">
+          <b>{user ? user.name : '点击获取微信头像'}</b>
+          <small>{user ? '微信已授权 · 已到访 3 个空间' : '用于预约凭证与足迹记录'}</small>
+        </span>
+        <span className="muted">{user ? '编辑 ›' : '›'}</span>
+      </button>
 
       <div className="tickets" ref={rail} onScroll={onScroll}>
         {tickets.map((t) => {
@@ -78,6 +90,25 @@ export default function Mine() {
         </div>
       </div>
 
+      {auth && (
+        <div className="sheet-bg" onClick={() => setAuth(false)}>
+          <div className="sheet wx-auth" onClick={(e) => e.stopPropagation()}>
+            <p className="wx-app"><i className="seal">甘露</i>甘露别院 申请</p>
+            <h3>获取你的微信头像和昵称</h3>
+            <div className="wx-user">
+              <span className="avatar has">静</span>
+              <span>
+                <b>静水</b>
+                <small>微信个人信息</small>
+              </span>
+            </div>
+            <div className="grid2 tight">
+              <button className="btn ghost-dark" onClick={() => setAuth(false)}>拒绝</button>
+              <button className="btn wx-ok" onClick={() => { setUser({ name: '静水' }); setAuth(false) }}>允许</button>
+            </div>
+          </div>
+        </div>
+      )}
       {open && <TicketPopup t={open} onClose={() => setOpen(null)} />}
     </div>
   )
