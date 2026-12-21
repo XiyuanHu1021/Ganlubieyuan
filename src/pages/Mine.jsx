@@ -68,26 +68,18 @@ export default function Mine() {
             <span className="muted">{x.v && <em className="row-v">{x.v}</em>}›</span>
           </button>
         ))}
+        <div className="list-row">
+          <span>语言切换</span>
+          <span className="seg">
+            {['简体中文', 'English'].map((o) => (
+              <button key={o} className={o === lang ? 'on' : ''} onClick={() => setLang(o)}>{o}</button>
+            ))}
+          </span>
+        </div>
       </div>
-      <Toggle title="语言切换" opts={['简体中文', 'English']} v={lang} set={setLang} />
 
       {open && <TicketPopup t={open} onClose={() => setOpen(null)} />}
     </div>
   )
 }
 
-function Toggle({ title, opts, v, set }) {
-  return (
-    <div className="box row">
-      <span>
-        <h3>{title}</h3>
-        <small className="muted">当前：{v}</small>
-      </span>
-      <span className="seg">
-        {opts.map((o) => (
-          <button key={o} className={o === v ? 'on' : ''} onClick={() => set(o)}>{o}</button>
-        ))}
-      </span>
-    </div>
-  )
-}
