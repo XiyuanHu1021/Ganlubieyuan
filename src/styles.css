@@ -579,3 +579,4 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 @keyframes bloom { from { opacity: 0; transform: translateX(-50%) scale(.4); } }
 .list-row .lotus { vertical-align: -3px; margin-left: 8px; }
 .layer-btn.on i { background: var(--accent); box-shadow: none; }
+.after-draw { animation: surface 1.4s ease-out .3s both; }

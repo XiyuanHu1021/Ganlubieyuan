@@ -82,14 +82,18 @@ export default function Practice() {
         )}
       </div>
 
-      <button className="audio audio-btn" onClick={() => setPlaying(!playing)}>
-        {playing ? '❚❚' : '▷'} <span>静心音频引导 · 02:18</span> ♡
-      </button>
+      {phase === 'done' && (
+        <div className="after-draw">
+        <button className="audio audio-btn" onClick={() => setPlaying(!playing)}>
+          {playing ? '❚❚' : '▷'} <span>静心音频引导 · 02:18</span> ♡
+        </button>
 
-      <button className={'btn block' + (todayDone ? ' ghost-dark' : '')} onClick={() => setTodayDone(!todayDone)}>
-        {todayDone ? '今日已完成 ✓' : '完成今日练习'}
-      </button>
-      <button className="text-link">填写静修回顾 ›</button>
+        <button className={'btn block' + (todayDone ? ' ghost-dark' : '')} onClick={() => setTodayDone(!todayDone)}>
+          {todayDone ? '今日已完成 ✓' : '完成今日练习'}
+        </button>
+        <button className="text-link">填写静修回顾 ›</button>
+        </div>
+      )}
     </div>
   )
 }
