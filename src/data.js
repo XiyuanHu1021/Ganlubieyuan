@@ -37,6 +37,27 @@ export const spaces = [
     img: img('hero.jpg'),
     pos: { x: 180, y: 40 },
   },
+  {
+    id: 'qianyuan',
+    name: '前院',
+    intro: '铺满细砂的开阔庭院，清晨有光，适合舒展身体、缓慢行动。',
+    img: img('hero.jpg'),
+    pos: { x: 110, y: 350 },
+  },
+  {
+    id: 'huashi',
+    name: '花室',
+    intro: '朝北的小室，光线柔和稳定，四季的花材在这里被安静地看见。',
+    img: img('shuxie.jpg'),
+    pos: { x: 295, y: 100 },
+  },
+  {
+    id: 'zhaitang',
+    name: '斋堂',
+    intro: '长桌与木凳，清晨一同用斋，食不言，细嚼慢咽。',
+    img: img('kafei.jpg'),
+    pos: { x: 55, y: 195 },
+  },
 ]
 
 export const courses = [
@@ -113,6 +134,50 @@ export const courses = [
     now: '开放时间 09:00–17:00，请保持安静。',
     audio: '读书引导 · 01:20',
     sessions: [],
+  },
+  {
+    id: 'taijiqiu',
+    name: '正念太极球',
+    space: 'qianyuan',
+    mode: '场次制',
+    img: img('hero.jpg'),
+    hero: img('hero.jpg'),
+    rule: '仅限本人实名预约；请穿宽松衣物与平底鞋。',
+    now: '在前院以太极球练习缓慢、连贯的动作，约 45 分钟，零基础可参加。',
+    audio: '太极球引导 · 02:30',
+    sessions: [
+      { time: '07:00–07:45', left: '余 10 / 16 位' },
+      { time: '17:00–17:45', left: '余 6 / 16 位' },
+    ],
+  },
+  {
+    id: 'chahua',
+    name: '正念插花',
+    space: 'huashi',
+    mode: '场次制',
+    img: img('shuxie.jpg'),
+    hero: img('shuxie.jpg'),
+    rule: '仅限本人实名预约；花材由现场提供，作品可带走。',
+    now: '观察一枝花的姿态，只用少量花材完成一件作品，约 60 分钟。',
+    audio: '插花引导 · 01:50',
+    sessions: [
+      { time: '10:00–11:00', left: '余 4 / 8 位' },
+      { time: '14:30–15:30', left: '已满 · 候补 1 人', full: true },
+    ],
+  },
+  {
+    id: 'zaozhai',
+    name: '正念早斋',
+    space: 'zhaitang',
+    mode: '场次制',
+    img: img('kafei.jpg'),
+    hero: img('kafei.jpg'),
+    rule: '仅限本人实名预约；请于开斋前 10 分钟入座，用斋期间止语。',
+    now: '与大众一同过堂用早斋：一粥一菜，专注于每一口的味道与咀嚼，约 40 分钟。',
+    audio: '用斋引导 · 01:30',
+    sessions: [
+      { time: '07:30–08:10', left: '余 12 / 30 位' },
+    ],
   },
 ]
 
