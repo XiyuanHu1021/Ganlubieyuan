@@ -206,9 +206,6 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 }
 .splash .seal { position: absolute; top: 72px; right: 24px; }
 .hero .seal { position: absolute; right: 350px; top: 380px; z-index: 1; transition: right .9s ease, top .9s ease; }
-.page-title::before {
-  content: ''; display: block; width: 1px; height: 28px; background: var(--ink); margin-bottom: 14px;
-}
 
 /* 首页横向卡片 */
 .hcard {
