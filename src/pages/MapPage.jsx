@@ -26,7 +26,7 @@ export default function MapPage({ param }) {
           <button key={k.id} className={'chip' + (k.id === kind ? ' on' : '')} onClick={() => setKind(k.id)}>{k.label}</button>
         ))}
         <button className={'chip layer-btn' + (layer ? ' on' : '')} onClick={() => setLayer(!layer)}>
-          <i />我的足迹
+          <Lotus size={15} />我的足迹
         </button>
       </div>
       <div className="map">

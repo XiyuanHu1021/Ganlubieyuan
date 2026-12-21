@@ -2,7 +2,7 @@
 export default function Lotus({ size = 18 }) {
   return (
     <svg className="lotus" width={size} height={size} viewBox="0 0 24 24" aria-label="已到访">
-      <g fill="#b5402a">
+      <g fill="currentColor">
         <path d="M12 3c2 2.6 2.6 6.2 0 10.5C9.4 9.2 10 5.6 12 3z" />
         <path d="M5.2 7.5c3 .6 5.4 3 6.3 6.5-3.6-.3-6-2.6-6.3-6.5z" opacity=".85" />
         <path d="M18.8 7.5c-3 .6-5.4 3-6.3 6.5 3.6-.3 6-2.6 6.3-6.5z" opacity=".85" />
