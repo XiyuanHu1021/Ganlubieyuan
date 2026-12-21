@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { spaces } from '../data.js'
 import { go } from '../router.js'
 import { useFootprints } from '../store.js'
+import Lotus from '../components/Lotus.jsx'
 
 // 空间导览：示意地图（之后可换成真实平面图），点地图上的点或下方列表 → 空间介绍
-// 顶部按开放方式筛选；右上角「我的足迹」是一个可以打开的图层，去过的空间会被点亮
+// 顶部按开放方式筛选；「我的足迹」是一个可以打开的图层，去过的空间会加一朵莲花标记
 const kinds = [
   { id: '全部', label: '全部' },
   { id: '公开', label: '公开空间' },
@@ -28,7 +29,7 @@ export default function MapPage({ param }) {
           <i />我的足迹
         </button>
       </div>
-      <div className={'map' + (layer ? ' layer' : '')}>
+      <div className="map">
         <svg viewBox="0 0 358 380" width="350" height="380">
           <rect x="0" y="0" width="358" height="380" fill="#ecebe6" />
           <path d="M0 230 C 90 210, 200 260, 358 230 L358 260 C 200 290, 90 240, 0 260Z" fill="#dfe2df" />
@@ -45,10 +46,11 @@ export default function MapPage({ param }) {
         {spaces.map((s) => (
           <button
             key={s.id}
-            className={'pin' + (show(s) ? '' : ' off') + (layer ? (been(s) ? ' lit' : ' dark') : '')}
+            className={'pin' + (show(s) ? '' : ' off')}
             style={{ left: s.pos.x, top: s.pos.y }}
             onClick={() => go('space', s.id)}
           >
+            {layer && been(s) && <span className="pin-lotus"><Lotus /></span>}
             <i />
             {s.name}
           </button>
@@ -58,8 +60,8 @@ export default function MapPage({ param }) {
         {spaces.filter(show).map((s) => (
           <button key={s.id} className="list-row" onClick={() => go('space', s.id)}>
             <span>
-              {layer && <i className={'lamp-dot' + (been(s) ? ' lit' : '')} />}
               {s.name}
+              {layer && been(s) && <Lotus size={16} />}
             </span>
             <span className="muted">{s.access === '公开' ? '公开' : '仅预约'} ›</span>
           </button>
