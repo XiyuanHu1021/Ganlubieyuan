@@ -9,6 +9,7 @@
   --line: #1a1a1a1f;
   --accent: #b5402a; /* 清水寺朱红，只做点缀 */
   --soft: #ecebe6;
+  --ph: 844px; /* 手机屏幕高度：电脑上固定 844，真手机上是屏幕实际高度 */
   --font: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', sans-serif;
 }
 
@@ -474,19 +475,19 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 
 /* 过渡页 → 首页 */
 .hero::before { content: ''; position: absolute; inset: 0; background: #0005; opacity: 0; transition: opacity .9s; z-index: 0; }
-.hero .ripple { position: absolute; width: 640px; height: 640px; left: 50%; top: 581px; margin: -320px 0 0 -320px; z-index: 1; }
-.enter-btn { position: absolute; left: 50%; top: 560px; transform: translateX(-50%); margin: 0; z-index: 2; transition: opacity .5s; }
+.hero .ripple { position: absolute; width: 640px; height: 640px; left: 50%; top: calc(var(--ph) - 263px); margin: -320px 0 0 -320px; z-index: 1; }
+.enter-btn { position: absolute; left: 50%; top: calc(var(--ph) - 284px); transform: translateX(-50%); margin: 0; z-index: 2; transition: opacity .5s; }
 .hero-en { transition: opacity .6s; }
-.home.intro .hero { height: 844px; }
+.home.intro .hero { height: var(--ph); }
 .home.intro .hero::before { opacity: 1; }
-.home.intro .hero .vertical { right: 160px; top: 230px; }
-.home.intro .hero .seal { top: 700px; }
+.home.intro .hero .vertical { right: 160px; top: calc(var(--ph) * .27); }
+.home.intro .hero .seal { top: calc(var(--ph) - 144px); }
 .home.intro .hero-en { opacity: 0; }
 .home.intro .vertical { animation: surface 2s ease-out; }
 .home.entered .enter-btn { opacity: 0; pointer-events: none; }
 .home-body { transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .9s; }
 .home.intro .home-body { transform: translateY(120px); opacity: 0; }
-.home.intro { height: 844px; overflow: hidden; }
+.home.intro { height: var(--ph); overflow: hidden; }
 .tabbar { animation: tabin .6s ease-out; }
 @keyframes tabin { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .hero, .hero *, .home-body, .tabbar { transition: none !important; animation: none !important; } }
@@ -519,3 +520,17 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .time.mine b, .time.mine small { color: #fff; }
 .tl-row.mine .tl-act { background: var(--accent); color: #fff; outline: none; }
 .tl-row.mine .tl-time, .tl-row.mine b { color: var(--ink); }
+
+/* 在真手机上打开：去掉手机外框和模拟状态栏，铺满屏幕 */
+@media (max-width: 500px) {
+  :root { --ph: 100dvh; }
+  body { background: var(--paper); }
+  .stage { padding: 0; display: block; min-height: 0; }
+  .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+  .statusbar > * { visibility: hidden; }
+  .statusbar { height: calc(env(safe-area-inset-top) + 20px); }
+  .tabbar { padding-bottom: calc(env(safe-area-inset-bottom) + 12px); height: auto; padding-top: 14px; }
+  .pad { padding-top: calc(env(safe-area-inset-top) + 48px); }
+  .bk-sticky { top: calc(env(safe-area-inset-top) + 20px); }
+  .navback { top: calc(env(safe-area-inset-top) + 16px); }
+}
