@@ -212,7 +212,10 @@ export const sampleFootprints = {
     { date: '11月30日', quote: '心静即是清凉' },
     { date: '11月22日', quote: '应无所住，而生其心' },
   ],
-  langqiao: [{ date: '12月2日', quote: '吃茶去' }],
+  langqiao: [
+    { date: '12月2日', quote: '吃茶去' },
+    { date: '11月18日', quote: '日日是好日' },
+  ],
   chaojingshi: [
     { date: '12月5日', quote: '一花一世界，一叶一菩提' },
     { date: '11月28日', quote: '本来无一物，何处惹尘埃' },
