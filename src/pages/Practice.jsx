@@ -64,14 +64,12 @@ export default function Practice() {
         {phase === 'drawing' ? (
           <div className="draw-ripple"><Ripple /></div>
         ) : phase === 'idle' ? (
-          <div className="draw">
-            <div className="deck">
-              <span className="slip back" />
-              <span className="slip back" />
-              <span className="slip back top"><i className="seal">心灯</i></span>
-            </div>
-            <button className="btn draw-btn" onClick={draw}>抽取今日心灯</button>
-          </div>
+          <button className="draw" onClick={draw}>
+            <span className="pond">
+              <i className="seal">心灯</i>
+            </span>
+            <small>轻触水面 · 抽取今日心灯</small>
+          </button>
         ) : (
           <div className={'slip-open ' + phase}>
             <p className="lamp-quote">
