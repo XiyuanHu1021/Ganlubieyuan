@@ -282,7 +282,7 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .bk-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .bk-info b { font-weight: 400; font-size: 15px; letter-spacing: 2px; }
 .bk-info small { color: var(--muted); font-size: 11px; letter-spacing: 1px; }
-.bk-sum { font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
+.bk-sum { font-size: 11px; letter-spacing: 1px; white-space: nowrap; color: var(--muted); }
 .bk-sum.none { color: var(--accent); }
 .times { display: flex; gap: 8px; margin: 12px -20px 0 0; padding-right: 20px; overflow-x: auto; scrollbar-width: none; }
 .times::-webkit-scrollbar { display: none; }
@@ -346,3 +346,6 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .g-card span { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; }
 .g-card b { font-weight: 300; font-size: 13px; letter-spacing: 4px; }
 .g-card small { font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+.chip.drop { margin-left: auto; }
+.place-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 0 14px; }
+.place-panel .chip { text-align: center; }

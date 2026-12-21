@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { courses, getSpace } from '../data.js'
+import { courses, spaces, getSpace } from '../data.js'
 import { go } from '../router.js'
 
 // 02 参访预约（参考迪士尼小程序的结构）：
@@ -23,9 +23,12 @@ export default function Booking() {
   const [filter, setFilter] = useState('全部')
   const [view, setView] = useState('list')
   const [pick, setPick] = useState(null) // { c, s }
+  const [place, setPlace] = useState(null) // 选中的场地 id
+  const [placeOpen, setPlaceOpen] = useState(false)
 
   const list = courses.filter((c) => {
     const ss = sessionsOn(c, day)
+    if (place && c.space !== place) return false
     if (filter === '可预约') return !ss.length || ss.some((s) => !s.full)
     if (filter === '场次制') return ss.length > 0
     if (filter === '自助') return !ss.length
@@ -65,14 +68,29 @@ export default function Booking() {
           {filters.map((f) => (
             <button key={f} className={'chip' + (f === filter ? ' on' : '')} onClick={() => setFilter(f)}>{f}</button>
           ))}
+          <button className={'chip drop' + (place || placeOpen ? ' on' : '')} onClick={() => setPlaceOpen(!placeOpen)}>
+            {place ? getSpace(place).name : '场地'} {placeOpen ? '▴' : '▾'}
+          </button>
         </div>
+        {placeOpen && (
+          <div className="place-panel">
+            {[{ id: null, name: '全部场地' }, ...spaces].map((sp) => (
+              <button
+                key={sp.name}
+                className={'chip' + (sp.id === place ? ' on' : '')}
+                onClick={() => { setPlace(sp.id); setPlaceOpen(false) }}
+              >
+                {sp.name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="bk-body">
         {view === 'list' &&
           list.map((c) => {
             const ss = sessionsOn(c, day)
-            const open = ss.filter((s) => !s.full).length
             return (
               <div key={c.id} className="bk-card">
                 <button className="bk-top" onClick={() => go('detail', c.id)}>
@@ -81,9 +99,7 @@ export default function Booking() {
                     <b>{c.name}</b>
                     <small>{getSpace(c.space).name}</small>
                   </span>
-                  <span className={'bk-sum' + (ss.length && !open ? ' none' : '')}>
-                    {!ss.length ? '全天开放' : open ? `余 ${open} 场` : '已约满'}
-                  </span>
+                  <span className="bk-sum">查看详情 ›</span>
                 </button>
                 <div className="times">
                   {ss.length ? (
