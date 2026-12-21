@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import Splash from './pages/Splash.jsx'
 import Home from './pages/Home.jsx'
 import Booking from './pages/Booking.jsx'
 import MapPage from './pages/MapPage.jsx'
@@ -16,7 +15,7 @@ import TodayFloat from './components/TodayFloat.jsx'
 // 现场二维码可直接指向 #/detail/chanxiu/self，打开后直接弹出自助禅修
 // 新增页面：在 pages 里写组件，然后加到这里。
 const routes = {
-  splash: { comp: Splash, tab: false },
+  splash: { comp: Home, tab: false }, // 过渡页就是首页的开场状态
   home: { comp: Home, tab: true },
   booking: { comp: Booking, tab: true },
   map: { comp: MapPage, tab: true },
@@ -45,8 +44,8 @@ export default function App() {
     <div className="stage">
       <div className="phone">
         <StatusBar dark={route.name === 'splash'} solid={tab && route.name !== 'home'} />
-        <div className="screen" key={route.name + route.param}>
-          <Page param={route.param} extra={route.extra} />
+        <div className="screen" key={(route.name === 'splash' ? 'home' : route.name) + route.param}>
+          <Page param={route.param} extra={route.extra} splash={route.name === 'splash'} />
         </div>
         {tab && <TabBar current={route.name} />}
         {route.name !== 'splash' && <TodayFloat />}

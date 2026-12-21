@@ -1,19 +1,29 @@
+import { useState } from 'react'
 import { courses, getSpace } from '../data.js'
 import { go } from '../router.js'
+import Ripple from '../components/Ripple.jsx'
 
-// 01 首页：点卡片 → 详情页
-export default function Home() {
+// 00 过渡页 + 01 首页：同一个画面。
+// 过渡页时照片满屏；点「进入」后照片收成顶部横幅，标题移到右上，首页内容从下方推上来。
+export default function Home({ splash }) {
+  const [entered, setEntered] = useState(!splash)
+  const enter = () => {
+    setEntered(true)
+    setTimeout(() => location.replace('#/home'), 900) // 动画结束后切到首页地址，底部导航出现
+  }
   return (
-    <div>
+    <div className={'home' + (entered ? ' entered' : ' intro')}>
       <div className="hero" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/hero.jpg)` }}>
+        <Ripple loop light />
         <div className="vertical">
           <h1>空间即课堂</h1>
           <p>生活即教育</p>
         </div>
-        <span className="seal">甘露</span>
+        <span className="seal">甘露别院</span>
         <span className="hero-en">GANLU BIEYUAN · 甘露别院</span>
+        <button className="btn ghost enter-btn" onClick={enter}>进入</button>
       </div>
-      <div className="pad">
+      <div className="pad home-body">
         <h2 className="h2 home-h2">活动与空间<small>Experiences</small></h2>
         <div className="gallery">
           {courses.map((c) => (

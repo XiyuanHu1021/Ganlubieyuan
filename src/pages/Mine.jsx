@@ -14,10 +14,6 @@ export default function Mine() {
   }
   return (
     <div className="pad">
-      <div className="row">
-        <span className="eyebrow">预约凭证与记录</span>
-        <span className="muted">微信已绑定</span>
-      </div>
       <h1 className="page-title">我的<small>My Visits</small></h1>
 
       <div className="tickets" ref={rail} onScroll={onScroll}>
