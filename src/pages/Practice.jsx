@@ -13,6 +13,7 @@ const week = [
 
 export default function Practice() {
   const [todayDone, setTodayDone] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const doneCount = week.filter((x) => x.done).length + (todayDone ? 1 : 0)
   const streak = 3 + (todayDone ? 1 : 0)
 
@@ -45,6 +46,10 @@ export default function Practice() {
         <p className="lamp-quote">行亦禅，坐亦禅<br />语默动静体安然</p>
         <p className="muted lamp-note">离开选佛场后，试着在今天的三次呼吸里，觉察当下的脚步与声音。</p>
       </div>
+
+      <button className="audio audio-btn" onClick={() => setPlaying(!playing)}>
+        {playing ? '❚❚' : '▷'} <span>静心音频引导 · 02:18</span> ♡
+      </button>
 
       <button className={'btn block' + (todayDone ? ' ghost-dark' : '')} onClick={() => setTodayDone(!todayDone)}>
         {todayDone ? '今日已完成 ✓' : '完成今日练习'}
