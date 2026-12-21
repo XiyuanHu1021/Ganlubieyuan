@@ -490,3 +490,5 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .tabbar { animation: tabin .6s ease-out; }
 @keyframes tabin { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .hero, .hero *, .home-body, .tabbar { transition: none !important; animation: none !important; } }
+.fav { font-size: 18px; color: var(--muted); width: 32px; height: 32px; display: grid; place-items: center; margin: -8px -6px -8px 0; }
+.fav.on { color: var(--accent); }

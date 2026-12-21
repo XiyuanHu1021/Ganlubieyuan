@@ -20,3 +20,17 @@ export function useFootprints() {
     () => footprints,
   )
 }
+
+// 收藏的生活练习（按练习内容 task 作为 id）
+let favs = new Set([])
+export function toggleFav(id) {
+  favs = new Set(favs)
+  favs.has(id) ? favs.delete(id) : favs.add(id)
+  subs.forEach((f) => f())
+}
+export function useFavs() {
+  return useSyncExternalStore(
+    (f) => (subs.add(f), () => subs.delete(f)),
+    () => favs,
+  )
+}
