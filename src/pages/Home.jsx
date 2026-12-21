@@ -18,12 +18,15 @@ export default function Home() {
           <h2 className="h2">活动与空间<small>Experiences</small></h2>
           <button className="link" onClick={() => go('map')}>全部</button>
         </div>
-        <div className="grid2">
-          {courses.map((c, i) => (
-            <button key={c.id} className={'card-img' + (i === 0 ? ' wide' : '')} onClick={() => go('detail', c.id)}>
+        <div className="hlist">
+          {courses.map((c) => (
+            <button key={c.id} className="hcard" onClick={() => go('detail', c.id)}>
               <img src={c.img} alt="" />
-              <b>{c.name}</b>
-              <small>{getSpace(c.space).name} · {c.mode}</small>
+              <span>
+                <b>{c.name}</b>
+                <small>{getSpace(c.space).name} · {c.mode}</small>
+                <em>{c.now}</em>
+              </span>
             </button>
           ))}
         </div>
