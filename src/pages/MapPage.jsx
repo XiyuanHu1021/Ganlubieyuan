@@ -4,23 +4,31 @@ import { go } from '../router.js'
 import { useFootprints } from '../store.js'
 
 // 空间导览：示意地图（之后可换成真实平面图），点地图上的点或下方列表 → 空间介绍
+// 顶部按开放方式筛选；右上角「我的足迹」是一个可以打开的图层，去过的空间会被点亮
+const kinds = [
+  { id: '全部', label: '全部' },
+  { id: '公开', label: '公开空间' },
+  { id: '预约', label: '仅预约访问' },
+]
+
 export default function MapPage({ param }) {
-  const [mode, setMode] = useState(param === 'mine' ? 'mine' : 'all')
+  const [kind, setKind] = useState('全部')
+  const [layer, setLayer] = useState(param === 'mine')
   const fp = useFootprints()
-  const visited = spaces.filter((s) => fp[s.id]?.length).length
-  const total = Object.values(fp).reduce((n, a) => n + a.length, 0)
-  const mine = mode === 'mine'
+  const been = (s) => fp[s.id]?.length > 0
+  const show = (s) => kind === '全部' || s.access === kind
   return (
     <div className="pad">
       <h1 className="page-title">空间导览<small>Spaces</small></h1>
-      <div className="row map-bar">
-        <span className="bk-view">
-          <button className={!mine ? 'on' : ''} onClick={() => setMode('all')}>全部空间</button>
-          <button className={mine ? 'on' : ''} onClick={() => setMode('mine')}>我的足迹</button>
-        </span>
-        {mine && <span className="muted">已到访 {visited} / {spaces.length} · 打卡 {total} 次</span>}
+      <div className="chips map-chips">
+        {kinds.map((k) => (
+          <button key={k.id} className={'chip' + (k.id === kind ? ' on' : '')} onClick={() => setKind(k.id)}>{k.label}</button>
+        ))}
       </div>
-      <div className="map">
+      <div className={'map' + (layer ? ' layer' : '')}>
+        <button className={'layer-btn' + (layer ? ' on' : '')} onClick={() => setLayer(!layer)}>
+          <i />我的足迹
+        </button>
         <svg viewBox="0 0 358 380" width="350" height="380">
           <rect x="0" y="0" width="358" height="380" fill="#ecebe6" />
           <path d="M0 230 C 90 210, 200 260, 358 230 L358 260 C 200 290, 90 240, 0 260Z" fill="#dfe2df" />
@@ -37,23 +45,23 @@ export default function MapPage({ param }) {
         {spaces.map((s) => (
           <button
             key={s.id}
-            className={'pin' + (mine ? (fp[s.id]?.length ? ' been' : ' not') : '')}
+            className={'pin' + (show(s) ? '' : ' off') + (layer ? (been(s) ? ' lit' : ' dark') : '')}
             style={{ left: s.pos.x, top: s.pos.y }}
             onClick={() => go('space', s.id)}
           >
             <i />
             {s.name}
-            {mine && fp[s.id]?.length > 0 && <em>×{fp[s.id].length}</em>}
           </button>
         ))}
       </div>
       <div className="list">
-        {spaces.map((s) => (
+        {spaces.filter(show).map((s) => (
           <button key={s.id} className="list-row" onClick={() => go('space', s.id)}>
-            <span>{s.name}</span>
-            <span className="muted">
-              {mine ? (fp[s.id]?.length ? `打卡 ${fp[s.id].length} 次` : '未到访') : ''} ›
+            <span>
+              {layer && <i className={'lamp-dot' + (been(s) ? ' lit' : '')} />}
+              {s.name}
             </span>
+            <span className="muted">{s.access === '公开' ? '公开' : '仅预约'} ›</span>
           </button>
         ))}
       </div>

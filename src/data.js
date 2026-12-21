@@ -4,6 +4,7 @@ const img = (n) => `${import.meta.env.BASE_URL}img/${n}`
 export const spaces = [
   {
     id: 'xuanfochang',
+    access: '预约', // 公开：随时可进；预约：仅预约访问
     name: '选佛场',
     intro: '取「选心成佛」之意，屋宇开阔沉静，木构与光影自然过渡，引导来访者放下日常喧嚣。',
     img: img('chanxiu.jpg'),
@@ -11,6 +12,7 @@ export const spaces = [
   },
   {
     id: 'langqiao',
+    access: '公开', // 公开：随时可进；预约：仅预约访问
     name: '廊桥',
     intro: '连接前后院的长廊，临水而建，是饮茶、观景、静坐的过渡空间。',
     img: img('chacha.jpg'),
@@ -18,6 +20,7 @@ export const spaces = [
   },
   {
     id: 'sijianfang',
+    access: '预约', // 公开：随时可进；预约：仅预约访问
     name: '四间房',
     intro: '四间并列的小屋，温暖安静，适合小规模的生活练习。',
     img: img('kafei.jpg'),
@@ -25,6 +28,7 @@ export const spaces = [
   },
   {
     id: 'chaojingshi',
+    access: '预约', // 公开：随时可进；预约：仅预约访问
     name: '抄经室',
     intro: '临窗的书写空间，一笔一画之间回到当下。',
     img: img('shuxie.jpg'),
@@ -32,6 +36,7 @@ export const spaces = [
   },
   {
     id: 'beilou',
+    access: '公开', // 公开：随时可进；预约：仅预约访问
     name: '北楼平台',
     intro: '开放的阅读平台，自助入场，不占个人预约额度。',
     img: img('hero.jpg'),
@@ -39,6 +44,7 @@ export const spaces = [
   },
   {
     id: 'qianyuan',
+    access: '公开', // 公开：随时可进；预约：仅预约访问
     name: '前院',
     intro: '铺满细砂的开阔庭院，清晨有光，适合舒展身体、缓慢行动。',
     img: img('hero.jpg'),
@@ -46,6 +52,7 @@ export const spaces = [
   },
   {
     id: 'huashi',
+    access: '预约', // 公开：随时可进；预约：仅预约访问
     name: '花室',
     intro: '朝北的小室，光线柔和稳定，四季的花材在这里被安静地看见。',
     img: img('shuxie.jpg'),
@@ -53,6 +60,7 @@ export const spaces = [
   },
   {
     id: 'zhaitang',
+    access: '预约', // 公开：随时可进；预约：仅预约访问
     name: '斋堂',
     intro: '长桌与木凳，清晨一同用斋，食不言，细嚼慢咽。',
     img: img('kafei.jpg'),

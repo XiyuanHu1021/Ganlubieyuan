@@ -558,3 +558,25 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .wx-ok { background: #07c160; }
 .mine-head { display: flex; justify-content: space-between; align-items: flex-end; }
 .mine-head .avatar { width: 44px; height: 44px; font-size: 18px; margin-bottom: 28px; }
+
+/* 空间导览：开放方式筛选 + 足迹图层 */
+.map-chips { padding: 0 0 14px; margin-top: -10px; }
+.map { position: relative; }
+.layer-btn {
+  position: absolute; z-index: 3; top: 10px; right: 10px; display: flex; align-items: center; gap: 6px;
+  font-size: 11px; letter-spacing: 1px; padding: 6px 10px; background: var(--paper); border-radius: 2px;
+  box-shadow: 0 1px 4px #0001;
+}
+.layer-btn i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--muted); }
+.layer-btn.on { background: var(--ink); color: #fff; }
+.layer-btn.on i { background: #f2b36b; box-shadow: 0 0 6px #f2b36b; }
+.map svg { transition: filter .5s; }
+.map.layer svg { filter: brightness(.55) saturate(.6); }
+.pin { transition: opacity .3s, background .4s, box-shadow .4s, color .4s; }
+.pin.off { opacity: .25; pointer-events: none; }
+.pin.dark { background: #2a2a28; color: #8a8984; }
+.pin.dark i { background: #555; }
+.pin.lit { background: #fff8ec; color: var(--ink); box-shadow: 0 0 0 1px #f2b36b, 0 0 18px #f2b36b99; }
+.pin.lit i { background: #e08a2e; box-shadow: 0 0 6px #f2b36b; }
+.lamp-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--line); margin-right: 10px; vertical-align: middle; }
+.lamp-dot.lit { background: #e08a2e; box-shadow: 0 0 6px #f2b36b; }
