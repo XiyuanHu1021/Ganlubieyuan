@@ -7,6 +7,7 @@ import Space from './pages/Space.jsx'
 import Detail from './pages/Detail.jsx'
 import Practice from './pages/Practice.jsx'
 import Mine from './pages/Mine.jsx'
+import Library from './pages/Library.jsx'
 import TabBar from './components/TabBar.jsx'
 import StatusBar from './components/StatusBar.jsx'
 
@@ -22,6 +23,7 @@ const routes = {
   detail: { comp: Detail, tab: false },
   practice: { comp: Practice, tab: true },
   mine: { comp: Mine, tab: true },
+  library: { comp: Library, tab: false },
 }
 
 const parse = () => {

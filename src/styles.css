@@ -371,3 +371,36 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .lamp-note { line-height: 1.8; padding: 0 12px; }
 .text-link { display: block; margin: 18px auto 0; font-size: 12px; color: var(--muted); letter-spacing: 1px; }
 .audio-btn { width: 100%; margin: 0 0 20px; align-items: center; }
+
+/* 抽签 */
+.draw { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 20px; }
+.deck { position: relative; width: 110px; height: 160px; }
+.slip { position: absolute; inset: 0; border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.slip.back { background: var(--ink); }
+.slip.back:nth-child(1) { transform: rotate(-7deg) translateX(-10px); opacity: .35; }
+.slip.back:nth-child(2) { transform: rotate(5deg) translateX(8px); opacity: .6; }
+.slip.top { display: grid; place-items: center; animation: breathe 3s ease-in-out infinite; }
+.slip.top .seal { font-style: normal; font-size: 12px; padding: 8px 5px; }
+@keyframes breathe { 50% { transform: translateY(-4px); } }
+.draw-btn { padding: 12px 32px; }
+.slip-open { min-height: 160px; display: flex; flex-direction: column; justify-content: center; }
+.slip-open.drawing .lamp-quote { opacity: .35; filter: blur(1px); animation: shake .12s linear infinite; }
+.slip-open.done { animation: reveal .6s ease-out; }
+@keyframes shake { 50% { transform: translateY(2px); } }
+@keyframes reveal { from { opacity: 0; transform: rotateY(90deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .slip.top, .slip-open, .slip-open .lamp-quote { animation: none !important; } }
+
+/* 练习库 */
+.lamp-head { text-align: left; }
+.link-muted { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+.lib .navback { position: static; margin: -12px 0 16px; }
+.lib .navback button { background: var(--soft); }
+.search {
+  width: 100%; font: inherit; font-size: 16px; font-weight: 300; padding: 12px 14px;
+  border: 0; border-radius: 2px; background: var(--soft); color: var(--ink); outline: none;
+}
+.search:focus { box-shadow: inset 0 0 0 1px var(--ink); }
+.lib .chips { padding: 12px 0; }
+.lib-count { margin: 4px 0 8px; }
+.lib-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.lib-quote { font-size: 16px; font-weight: 300; letter-spacing: 3px; margin: 8px 0 6px; }

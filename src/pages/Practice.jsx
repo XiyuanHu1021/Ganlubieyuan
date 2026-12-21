@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
+import { practices } from '../data.js'
+import { go } from '../router.js'
 
 // 04 生活练习：一周打卡（Duolingo 式）+ 今日禅语 + 一个练习按钮
 const week = [
@@ -14,6 +16,29 @@ const week = [
 export default function Practice() {
   const [todayDone, setTodayDone] = useState(false)
   const [playing, setPlaying] = useState(false)
+  // 抽签：idle 未抽 → drawing 滚动中 → done 已翻开
+  const [phase, setPhase] = useState('idle')
+  const [idx, setIdx] = useState(0)
+  const timer = useRef()
+
+  const draw = () => {
+    setPhase('drawing')
+    const final = Math.floor(Math.random() * practices.length)
+    let i = 0
+    let delay = 60
+    const tick = () => {
+      i += 1
+      setIdx(i % practices.length)
+      delay *= 1.12 // 越转越慢
+      if (delay < 420) timer.current = setTimeout(tick, delay)
+      else {
+        setIdx(final)
+        setPhase('done')
+      }
+    }
+    timer.current = setTimeout(tick, delay)
+  }
+  const p = practices[idx]
   const doneCount = week.filter((x) => x.done).length + (todayDone ? 1 : 0)
   const streak = 3 + (todayDone ? 1 : 0)
 
@@ -42,9 +67,29 @@ export default function Practice() {
       </div>
 
       <div className="lamp">
-        <p className="eyebrow">今日心灯</p>
-        <p className="lamp-quote">行亦禅，坐亦禅<br />语默动静体安然</p>
-        <p className="muted lamp-note">离开选佛场后，试着在今天的三次呼吸里，觉察当下的脚步与声音。</p>
+        <div className="row lamp-head">
+          <p className="eyebrow">今日心灯</p>
+          <button className="link-muted" onClick={() => go('library')}>全部生活练习 ›</button>
+        </div>
+        {phase === 'idle' ? (
+          <div className="draw">
+            <div className="deck">
+              <span className="slip back" />
+              <span className="slip back" />
+              <span className="slip back top"><i className="seal">心灯</i></span>
+            </div>
+            <button className="btn draw-btn" onClick={draw}>抽取今日心灯</button>
+          </div>
+        ) : (
+          <div className={'slip-open ' + phase}>
+            <p className="lamp-quote">
+              {p.quote.map((l) => (
+                <span key={l}>{l}<br /></span>
+              ))}
+            </p>
+            <p className="muted lamp-note">{phase === 'done' ? p.task : '　'}</p>
+          </div>
+        )}
       </div>
 
       <button className="audio audio-btn" onClick={() => setPlaying(!playing)}>
