@@ -15,10 +15,13 @@ export default function Mine() {
   }
   return (
     <div className="pad">
+      {/* 微信头像 + 昵称（默认已授权；正式开发用 open-type="chooseAvatar" 获取） */}
       <div className="mine-head">
-        <h1 className="page-title">我的<small>My Visits</small></h1>
-        {/* 微信头像（默认已授权；正式开发用 open-type="chooseAvatar" 获取） */}
         <span className="avatar has">静</span>
+        <span className="hello">
+          <small>欢迎回来</small>
+          <b>静水</b>
+        </span>
       </div>
 
       <div className="tickets" ref={rail} onScroll={onScroll}>
