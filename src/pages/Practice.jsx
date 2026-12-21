@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { practices } from '../data.js'
 import { go } from '../router.js'
+import Ripple from '../components/Ripple.jsx'
 
 // 04 生活练习：一周打卡（Duolingo 式）+ 今日禅语 + 一个练习按钮
 const week = [
@@ -21,22 +22,11 @@ export default function Practice() {
   const [idx, setIdx] = useState(0)
   const timer = useRef()
 
+  // 水纹扩散约 1.8 秒后，禅语慢慢浮现
   const draw = () => {
+    setIdx(Math.floor(Math.random() * practices.length))
     setPhase('drawing')
-    const final = Math.floor(Math.random() * practices.length)
-    let i = 0
-    let delay = 60
-    const tick = () => {
-      i += 1
-      setIdx(i % practices.length)
-      delay *= 1.12 // 越转越慢
-      if (delay < 420) timer.current = setTimeout(tick, delay)
-      else {
-        setIdx(final)
-        setPhase('done')
-      }
-    }
-    timer.current = setTimeout(tick, delay)
+    timer.current = setTimeout(() => setPhase('done'), 1800)
   }
   const p = practices[idx]
   const doneCount = week.filter((x) => x.done).length + (todayDone ? 1 : 0)
@@ -71,7 +61,9 @@ export default function Practice() {
           <p className="eyebrow">今日心灯</p>
           <button className="link-muted" onClick={() => go('library')}>全部生活练习 ›</button>
         </div>
-        {phase === 'idle' ? (
+        {phase === 'drawing' ? (
+          <div className="draw-ripple"><Ripple /></div>
+        ) : phase === 'idle' ? (
           <div className="draw">
             <div className="deck">
               <span className="slip back" />
@@ -87,7 +79,7 @@ export default function Practice() {
                 <span key={l}>{l}<br /></span>
               ))}
             </p>
-            <p className="muted lamp-note">{phase === 'done' ? p.task : '　'}</p>
+            <p className="muted lamp-note">{p.task}</p>
           </div>
         )}
       </div>

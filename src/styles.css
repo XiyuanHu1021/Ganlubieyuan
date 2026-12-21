@@ -384,11 +384,9 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 @keyframes breathe { 50% { transform: translateY(-4px); } }
 .draw-btn { padding: 12px 32px; }
 .slip-open { min-height: 160px; display: flex; flex-direction: column; justify-content: center; }
-.slip-open.drawing .lamp-quote { opacity: .35; filter: blur(1px); animation: shake .12s linear infinite; }
-.slip-open.done { animation: reveal .6s ease-out; }
-@keyframes shake { 50% { transform: translateY(2px); } }
-@keyframes reveal { from { opacity: 0; transform: rotateY(90deg); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .slip.top, .slip-open, .slip-open .lamp-quote { animation: none !important; } }
+.slip-open.done { animation: surface 1.4s ease-out; }
+@keyframes surface { from { opacity: 0; filter: blur(6px); transform: scale(.98); } to { opacity: 1; filter: none; transform: none; } }
+
 
 /* 练习库 */
 .lamp-head { text-align: left; }
@@ -404,3 +402,26 @@ h4 { font-size: 12px; font-weight: 500; letter-spacing: 3px; margin: 28px 0 8px;
 .lib-count { margin: 4px 0 8px; }
 .lib-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .lib-quote { font-size: 16px; font-weight: 300; letter-spacing: 3px; margin: 8px 0 6px; }
+
+/* 水纹扩散 */
+.ripple { position: relative; width: 220px; height: 220px; pointer-events: none; }
+.ripple i {
+  position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--ink);
+  opacity: 0; transform: scale(.05); animation: ripple 1.8s cubic-bezier(.2,.6,.3,1) forwards;
+}
+.ripple i:nth-child(2) { animation-delay: .25s; }
+.ripple i:nth-child(3) { animation-delay: .5s; }
+.ripple i:nth-child(4) { animation-delay: .75s; }
+@keyframes ripple { 0% { opacity: .5; transform: scale(.05); } 100% { opacity: 0; transform: scale(1); } }
+.ripple.loop i { animation: ripple 4.8s cubic-bezier(.2,.6,.3,1) infinite; }
+.ripple.loop i:nth-child(2) { animation-delay: 1.2s; }
+.ripple.loop i:nth-child(3) { animation-delay: 2.4s; }
+.ripple.loop i:nth-child(4) { animation-delay: 3.6s; }
+.ripple.light i { border-color: #fff; }
+.draw-ripple { height: 220px; display: grid; place-items: center; margin-top: 8px; }
+.splash .ripple { position: absolute; width: 520px; height: 520px; left: 50%; top: 50%; margin: -300px 0 0 -260px; }
+.splash-inner { animation: surface 2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .slip.top, .slip-open, .splash-inner { animation: none !important; }
+  .ripple i { animation-duration: 0s !important; opacity: 0 !important; }
+}
