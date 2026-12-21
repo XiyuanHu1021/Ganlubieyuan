@@ -1,13 +1,6 @@
 import { useState, useRef } from 'react'
-import { getCourse, getSpace } from '../data.js'
-import QR from '../components/QR.jsx'
-
-// 我的预约（原型示例数据）
-const tickets = [
-  { id: 'A1', course: 'chanxiu', date: '今日', time: '09:30–10:30', status: 'ok' },
-  { id: 'A2', course: 'chacha', date: '今日', time: '14:00–15:00', status: 'wait', pos: 2 },
-  { id: 'A3', course: 'zaozhai', date: '12月11日 周五', time: '07:30–08:10', status: 'ok' },
-]
+import { getCourse, getSpace, tickets } from '../data.js'
+import TicketPopup from '../components/TicketPopup.jsx'
 
 // 05 我的：预约凭证横向切换，点卡片弹出二维码
 export default function Mine() {
@@ -62,20 +55,7 @@ export default function Mine() {
       </div>
       <Toggle title="语言切换" opts={['简体中文', 'English']} v={lang} set={setLang} />
 
-      {open && (
-        <div className="sheet-bg center" onClick={() => setOpen(null)}>
-          <div className="qr-pop" onClick={(e) => e.stopPropagation()}>
-            <p className="eyebrow">{open.status === 'ok' ? '入场凭证 · 请向工作人员出示' : '候补中 · 有空位将通知你'}</p>
-            <h3 className="sheet-title">{getCourse(open.course).name}</h3>
-            <div className={'qr-box' + (open.status === 'wait' ? ' dim' : '')}>
-              <QR seed={open.id} />
-            </div>
-            <p className="qr-meta">{open.date} · {open.time}<br />{getSpace(getCourse(open.course).space).name} · NO. {open.id}</p>
-            {open.status === 'wait' && <button className="btn ghost-dark block">撤回候补</button>}
-            <button className="btn block" onClick={() => setOpen(null)}>关闭</button>
-          </div>
-        </div>
-      )}
+      {open && <TicketPopup t={open} onClose={() => setOpen(null)} />}
     </div>
   )
 }

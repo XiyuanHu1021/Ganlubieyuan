@@ -227,3 +227,10 @@ export const practices = [
   { type: '呼吸', quote: ['心随息住'], task: '睡前躺下，数十次呼气，数乱了就从一开始。' },
   { type: '感恩', quote: ['滴水之恩'], task: '给一位很久没联系的人，发一句真诚的问候。' },
 ]
+
+// 我的预约（原型示例）。date 为「今日」的已确认预约会显示悬浮提醒
+export const tickets = [
+  { id: 'A1', course: 'chanxiu', date: '今日', time: '09:30–10:30', status: 'ok' },
+  { id: 'A2', course: 'chacha', date: '今日', time: '14:00–15:00', status: 'wait', pos: 2 },
+  { id: 'A3', course: 'zaozhai', date: '12月11日 周五', time: '07:30–08:10', status: 'ok' },
+]

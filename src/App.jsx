@@ -10,6 +10,7 @@ import Mine from './pages/Mine.jsx'
 import Library from './pages/Library.jsx'
 import TabBar from './components/TabBar.jsx'
 import StatusBar from './components/StatusBar.jsx'
+import TodayFloat from './components/TodayFloat.jsx'
 
 // 路由：地址栏 #/页面/参数，例如 #/detail/chanxiu
 // 现场二维码可直接指向 #/detail/chanxiu/self，打开后直接弹出自助禅修
@@ -48,6 +49,7 @@ export default function App() {
           <Page param={route.param} extra={route.extra} />
         </div>
         {tab && <TabBar current={route.name} />}
+        {route.name !== 'splash' && <TodayFloat />}
       </div>
     </div>
   )
