@@ -118,7 +118,7 @@ export const courses = [
   },
   {
     id: 'shuxie',
-    name: '正念书写',
+    name: '正念抄写',
     space: 'chaojingshi',
     mode: '场次制',
     img: img('shuxie.jpg'),
@@ -145,7 +145,7 @@ export const courses = [
   },
   {
     id: 'taijiqiu',
-    name: '正念太极球',
+    name: '正念球',
     space: 'qianyuan',
     mode: '场次制',
     img: img('hero.jpg'),
@@ -175,7 +175,7 @@ export const courses = [
   },
   {
     id: 'zaozhai',
-    name: '正念早斋',
+    name: '静心蔬食',
     space: 'zhaitang',
     mode: '场次制',
     img: img('kafei.jpg'),

@@ -4,25 +4,25 @@ import { go } from '../router.js'
 import Ripple from '../components/Ripple.jsx'
 
 const activities = [
-  { id: 'kafei', title: '正念咖啡' },
+  { id: 'kafei' }, // 有 id 的直接用 data.js 里的名称；没有 id 的是还没做详情的占位
   { title: '煮茶观心', photo: 'chacha.jpg' },
-  { id: 'dushu', title: '静心读书' },
-  { id: 'shuxie', title: '正念抄写' },
-  { id: 'zaozhai', title: '静心蔬食' },
+  { id: 'dushu' },
+  { id: 'shuxie' },
+  { id: 'zaozhai' },
   { title: '正念茶歇', photo: 'chacha.jpg' },
-  { id: 'taijiqiu', title: '正念球' },
-  { id: 'chacha', title: '安心禅茶' },
-  { id: 'chanxiu', title: '正念禅修' },
+  { id: 'taijiqiu' },
+  { id: 'chacha' },
+  { id: 'chanxiu' },
   { title: '供灯', photo: 'detail.jpg' },
   { title: '挂铃祈福', photo: 'hero.jpg' },
 ]
 
 const spaces = [
   { title: '四间房和抄经室', photo: 'shuxie.jpg' },
-  { id: 'xuanfochang', title: '选佛场' },
+  { id: 'xuanfochang' },
   { title: '服务中心', photo: 'hero.jpg' },
   { title: '北楼平台和廊桥', photo: 'chacha.jpg' },
-  { id: 'zhaitang', title: '斋堂' },
+  { id: 'zhaitang' },
 ]
 
 // 00 过渡页 + 01 首页：同一个画面。
@@ -62,21 +62,22 @@ export default function Home({ splash }) {
           {(isActivity ? activities : spaces).map(({ id, title, photo }) => {
             const item = isActivity ? getCourse(id) : getSpace(id)
             const venue = item?.space && getSpace(item.space)
+            const name = item?.name ?? title
             const content = (
               <>
                 <img src={item?.img ?? `${import.meta.env.BASE_URL}img/${photo}`} alt="" />
                 <span>
-                  <b>{title}</b>
+                  <b>{name}</b>
                   {venue && <small>{venue.name}</small>}
                 </span>
               </>
             )
             return item ? (
-              <button key={title} type="button" className="g-card" onClick={() => go(isActivity ? 'detail' : 'space', item.id)}>
+              <button key={name} type="button" className="g-card" onClick={() => go(isActivity ? 'detail' : 'space', item.id)}>
                 {content}
               </button>
             ) : (
-              <div key={title} className="g-card">{content}</div>
+              <div key={name} className="g-card">{content}</div>
             )
           })}
         </div>
