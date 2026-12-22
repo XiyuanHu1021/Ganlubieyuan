@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { courses, spaces, getSpace, tickets } from '../data.js'
 import TicketPopup from '../components/TicketPopup.jsx'
 import { go } from '../router.js'
@@ -19,7 +19,7 @@ const sessionsOn = (c, day) =>
   day.full ? c.sessions.map((s) => ({ ...s, full: true, left: '已满 · 可候补' })) : c.sessions
 const short = (s) => (s.full ? '候补' : s.left.replace(/余 (\d+) \/ \d+ 位/, '余$1'))
 
-export default function Booking() {
+export default function Booking({ param }) {
   const [day, setDay] = useState(days[0])
   const [filter, setFilter] = useState('全部')
   const [view, setView] = useState('list')
@@ -27,6 +27,16 @@ export default function Booking() {
   const [place, setPlace] = useState(null) // 选中的场地 id
   const [placeOpen, setPlaceOpen] = useState(false)
   const [ticket, setTicket] = useState(null)
+  const sticky = useRef(null)
+  const target = useRef(null)
+  useLayoutEffect(() => {
+    const card = target.current
+    const header = sticky.current
+    if (!card || !header) return
+    const screen = card.closest('.screen')
+    const headerOffset = parseFloat(getComputedStyle(header).top) + header.offsetHeight
+    screen.scrollTop += card.getBoundingClientRect().top - screen.getBoundingClientRect().top - headerOffset
+  }, [param])
   // 我已预约 / 候补的场次
   const mineOf = (c, s) => tickets.find((t) => t.course === c.id && t.day === day.d && s.time === t.time)
   const label = (c, s) => {
@@ -60,7 +70,7 @@ export default function Booking() {
         <h1 className="page-title">参访预约<small>Reservation</small></h1>
       </div>
 
-      <div className="bk-sticky">
+      <div className="bk-sticky" ref={sticky}>
         <div className="bk-month">
           <span>2026 年 12 月</span>
           <span className="bk-view">
@@ -105,7 +115,7 @@ export default function Booking() {
           list.map((c) => {
             const ss = sessionsOn(c, day)
             return (
-              <div key={c.id} className="bk-card">
+              <div key={c.id} className="bk-card" ref={c.id === param ? target : null}>
                 <button className="bk-top" onClick={() => go('detail', c.id)}>
                   <span className="bk-info">
                     <b>{c.name}</b>

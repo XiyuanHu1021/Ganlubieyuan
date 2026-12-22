@@ -11,7 +11,6 @@ import Cards from './pages/Cards.jsx'
 import Footprints from './pages/Footprints.jsx'
 import TabBar from './components/TabBar.jsx'
 import StatusBar from './components/StatusBar.jsx'
-import TodayFloat from './components/TodayFloat.jsx'
 
 // 路由：地址栏 #/页面/参数，例如 #/detail/chanxiu
 // 现场二维码可直接指向 #/detail/chanxiu/self，打开后直接弹出自助禅修
@@ -22,7 +21,7 @@ const routes = {
   booking: { comp: Booking, tab: true },
   map: { comp: MapPage, tab: true },
   space: { comp: Space, tab: false },
-  detail: { comp: Detail, tab: false },
+  detail: { comp: Detail, tab: true },
   practice: { comp: Practice, tab: true },
   mine: { comp: Mine, tab: true },
   library: { comp: Library, tab: false },
@@ -35,6 +34,15 @@ const parse = () => {
   return routes[name] ? { name, param, extra } : { name: 'splash' }
 }
 
+function updateDetailStatusBar(event) {
+  const screen = event.currentTarget
+  const panel = screen.querySelector('.coffee-content, .detail > .pad')
+  const bar = screen.previousElementSibling
+  screen.toggleAttribute('data-panel-raised', Boolean(
+    panel && panel.getBoundingClientRect().top <= bar.getBoundingClientRect().bottom + 1,
+  ))
+}
+
 export default function App() {
   const [route, setRoute] = useState(parse)
   useEffect(() => {
@@ -44,15 +52,17 @@ export default function App() {
   }, [])
 
   const { comp: Page, tab } = routes[route.name]
+  const isDetail = route.name === 'detail'
   return (
     <div className="stage">
       <div className="phone">
-        <StatusBar dark={route.name === 'splash'} solid={tab && route.name !== 'home'} />
-        <div className="screen" key={(route.name === 'splash' ? 'home' : route.name) + route.param}>
+        <StatusBar dark={route.name === 'splash'} solid={tab && route.name !== 'home' && !isDetail} />
+        <div className={isDetail ? 'screen detail-screen' : 'screen'}
+          onScroll={isDetail ? updateDetailStatusBar : undefined}
+          key={(route.name === 'splash' ? 'home' : route.name) + route.param}>
           <Page param={route.param} extra={route.extra} splash={route.name === 'splash'} />
         </div>
         {tab && <TabBar current={route.name} />}
-        {route.name !== 'splash' && <TodayFloat />}
       </div>
     </div>
   )

@@ -5,9 +5,16 @@ import NavBack from '../components/NavBack.jsx'
 import ZenCard from '../components/ZenCard.jsx'
 import ZenPopup from '../components/ZenPopup.jsx'
 import { checkIn } from '../store.js'
+import CoffeeDetail from './CoffeeDetail.jsx'
+
+export default function Detail({ param, extra }) {
+  return param === 'kafei' && extra !== 'self'
+    ? <CoffeeDetail course={getCourse(param)} />
+    : <ExperienceDetail param={param} extra={extra} />
+}
 
 // 03 体验详情与确认：选场次 → 前往预约 → 弹窗确认 → 我的
-export default function Detail({ param, extra }) {
+function ExperienceDetail({ param, extra }) {
   const c = getCourse(param)
   const [pick, setPick] = useState(0)
   const [confirm, setConfirm] = useState(false)
@@ -23,7 +30,10 @@ export default function Detail({ param, extra }) {
         <NavBack light />
       </div>
       <div className="pad">
-        <h1 className="center-title">{c.name}</h1>
+        <div className="detail-title-row">
+          <h1 className="center-title">{c.name}</h1>
+          <button type="button" className="btn small" onClick={() => go('booking', c.id)}>立即预约</button>
+        </div>
         <h4>地点</h4>
         <p className="body">
           <button className="link" onClick={() => go('space', space.id)}>{space.name} ›</button>
